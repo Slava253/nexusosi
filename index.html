@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexusOS — GitHub Edition</title>
+    <!-- Используем CDN для иконок (всегда доступно) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Manifest для PWA (опционально) -->
+    <link rel="manifest" href="manifest.json">
+    <style>
+        /* Базовые стили - адаптированы для GitHub Pages */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            user-select: none;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0a2a44, #1b4e7a);
+            height: 100vh;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Красивая стрелка (data URI для GitHub) */
+        * {
+            cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="white" stroke="black" stroke-width="1.5"><polygon points="2,2 20,10 12,12 10,20 2,2" fill="%234080c0" stroke="%23000"/></svg>') 4 4, auto !important;
+        }
+
+        .dragging {
+            cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="%23ffaa00" stroke="black" stroke-width="1.5"><polygon points="2,2 22,12 14,14 12,22 2,2" fill="%23ffaa00" stroke="%23000"/></svg>') 8 8, grabbing !important;
+        }
+
+        /* Баннер для GitHub Pages */
+        .github-banner {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(0,0,0,0.85);
+            backdrop-filter: blur(10px);
+            color: white;
+            padding: 20px 30px;
+            border-radius: 60px;
+            border: 2px solid #6ab0ff;
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            box-shadow: 0 20px 40px black;
+            animation: slideDown 0.5s;
+            max-width: 600px;
+        }
+
+        .github-banner button {
+            background: #3a80c0;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 40px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .github-banner button:hover {
+            background: #4f9be0;
+        }
+
+        .close-banner {
+            background: #6c757d !important;
+        }
+
+        /* Рабочий стол */
+        .desktop {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            right: 20px;
+            bottom: 80px;
+            display: flex;
+            flex-direction: column;
+            flex-wrap: wrap;
+            align-content: flex-start;
+            gap: 16px;
+            z-index: 30;
+            pointer-events: none;
+        }
+
+        .desktop-icon {
+            width: 100px;
+            padding: 14px 5px;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(255,255,255,0.6);
+            border-radius: 16px;
+            color: white;
+            text-shadow: 0 3px 8px black;
+            cursor: grab;
+            transition: all 0.2s;
+            text-align: center;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.4);
+            pointer-events: auto;
+            animation: appear 0.3s ease-out;
+        }
+
+        .desktop-icon:hover {
+            transform: scale(1.05) translateY(-5px);
+            background: rgba(255, 255, 255, 0.35);
+            border-color: #fff3b0;
+        }
+
+        .desktop-icon i {
+            font-size: 52px;
+            margin-bottom: 8px;
+            filter: drop-shadow(2px 4px 5px black);
+        }
+
+        /* Панель задач */
+        .taskbar {
+            position: absolute;
+            bottom: 12px;
+            left: 12px;
+            right: 12px;
+            height: 68px;
+            background: rgba(10, 40, 60, 0.8);
+            backdrop-filter: blur(20px);
+            border-radius: 48px;
+            border: 2px solid #6ab0ff;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+            display: flex;
+            align-items: center;
+            padding: 0 25px;
+            gap: 20px;
+            z-index: 200;
+        }
+
+        .start-button {
+            background: linear-gradient(145deg, #3a80c0, #2a5f8f);
+            color: white;
+            padding: 12px 32px;
+            border-radius: 40px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            border: 2px solid #b0dcff;
+            cursor: pointer;
+            font-size: 18px;
+        }
+
+        .window-list {
+            display: flex;
+            gap: 15px;
+            color: white;
+            overflow-x: auto;
+            padding: 5px;
+        }
+
+        .window-chip {
+            background: linear-gradient(145deg, #2a6792, #1d4c70);
+            padding: 10px 28px;
+            border-radius: 40px;
+            border: 2px solid #7ab9f0;
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        .window-chip.active-chip {
+            background: #3f8fd2;
+            border-color: #ffecb3;
+        }
+
+        .tray-area {
+            margin-left: auto;
+            background: #1a4b6e;
+            padding: 8px 30px;
+            border-radius: 40px;
+            color: white;
+            display: flex;
+            gap: 20px;
+        }
+
+        /* Контейнер окон */
+        #windowsContainer {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .app-window {
+            position: absolute;
+            width: 720px;
+            height: 560px;
+            min-width: 320px;
+            min-height: 260px;
+            background: #e8f0fa;
+            border-radius: 24px;
+            box-shadow: 0 30px 60px black, 0 0 0 3px #15405c;
+            display: flex;
+            flex-direction: column;
+            pointer-events: auto;
+            resize: both;
+            overflow: hidden;
+            animation: windowAppear 0.3s ease-out;
+        }
+
+        .window-header {
+            background: linear-gradient(90deg, #1f4a6e, #2f6fa3);
+            padding: 16px 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: white;
+            font-weight: 700;
+            cursor: grab;
+            border-bottom: 3px solid #8bc5ff;
+        }
+
+        .window-header:active {
+            cursor: grabbing;
+        }
+
+        .win-controls {
+            margin-left: auto;
+            display: flex;
+            gap: 12px;
+        }
+
+        .win-controls span {
+            width: 34px;
+            height: 34px;
+            background: #266396;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid #9ad0ff;
+            cursor: pointer;
+        }
+
+        .window-content {
+            flex: 1;
+            padding: 20px;
+            overflow: auto;
+            background: #f0f7ff;
+        }
+
+        /* USB приложение */
+        .usb-manager {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .usb-header {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            background: white;
+            padding: 15px 25px;
+            border-radius: 50px;
+            border: 3px solid #b0d0f0;
+        }
+
+        .usb-icon {
+            font-size: 48px;
+            color: #3a80c0;
+        }
+
+        .usb-btn {
+            background: #3f8bcb;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 40px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-left: auto;
+        }
+
+        .usb-btn:hover {
+            background: #5fa3e0;
+        }
+
+        .file-list {
+            background: white;
+            border-radius: 30px;
+            padding: 20px;
+            min-height: 200px;
+            border: 3px solid #b0d0f0;
+        }
+
+        .file-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 12px 20px;
+            border-bottom: 1px solid #e0e0e0;
+            cursor: pointer;
+        }
+
+        .file-item:hover {
+            background: #f0f8ff;
+            border-radius: 30px;
+        }
+
+        .file-item i {
+            font-size: 28px;
+            width: 40px;
+        }
+
+        /* Магазин */
+        .store-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 20px;
+        }
+
+        .store-item {
+            background: white;
+            border-radius: 32px;
+            padding: 20px;
+            text-align: center;
+            border: 3px solid #b4d4f5;
+            cursor: pointer;
+        }
+
+        .install-btn {
+            background: #3f8bcb;
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 40px;
+            margin-top: 12px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        /* Игры */
+        .snake-grid {
+            display: grid;
+            grid-template-columns: repeat(15, 30px);
+            gap: 2px;
+            background: #1a3a2a;
+            padding: 10px;
+            border-radius: 20px;
+        }
+
+        .snake-cell {
+            width: 30px;
+            height: 30px;
+            background: #2a4a3a;
+            border-radius: 6px;
+        }
+
+        .snake-cell.snake {
+            background: #8bc34a;
+        }
+
+        .snake-cell.food {
+            background: #ff5722;
+        }
+
+        .game-btn {
+            background: #3f8bcb;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 40px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        /* Калькулятор */
+        .calc-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            max-width: 300px;
+        }
+
+        .calc-btn {
+            background: #eef3fa;
+            border: 2px solid #a0bbd4;
+            width: 65px;
+            height: 65px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .calc-display {
+            background: #dbe6f0;
+            padding: 18px;
+            border-radius: 22px;
+            text-align: right;
+            font-size: 36px;
+            margin-bottom: 18px;
+            border: 3px inset #b2cbe2;
+        }
+
+        @keyframes appear {
+            from { transform: scale(0); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        @keyframes windowAppear {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        @keyframes slideDown {
+            from { transform: translateY(-100%); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        @keyframes slideOut {
+            from { transform: translateX(0); opacity: 1; }
+            to { transform: translateX(100%); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Баннер для GitHub Pages -->
+    <div class="github-banner" id="githubBanner">
+        <i class="fab fa-github" style="font-size: 32px;"></i>
+        <div>
+            <h3>🚀 NexusOS на GitHub Pages</h3>
+            <p>⭐ Звезда на GitHub поможет проекту! ⭐</p>
+            <p><i class="fas fa-usb"></i> Флешки работают в Яндекс Браузере и Chrome</p>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 10px;">
+            <button id="githubRepoBtn" onclick="window.open('https://github.com/yourusername/nexusos', '_blank')">📦 Репозиторий</button>
+            <button class="close-banner" id="closeGithubBanner">✕ Закрыть</button>
+        </div>
+    </div>
+
+    <div class="desktop" id="desktop"></div>
+
+    <div class="taskbar">
+        <div class="start-button" id="startBtn"><i class="fas fa-rocket"></i> NexusOS</div>
+        <div class="window-list" id="windowList"></div>
+        <div class="tray-area">
+            <i class="fas fa-usb" id="usbIndicator" style="color: #ffaa00;"></i>
+            <i class="fab fa-github"></i>
+            <span id="taskbarClock">14:52</span>
+        </div>
+    </div>
+
+    <div id="windowsContainer"></div>
+
+    <script>
+        (function() {
+            // Закрываем баннер
+            document.getElementById('closeGithubBanner').addEventListener('click', () => {
+                document.getElementById('githubBanner').style.display = 'none';
+            });
+
+            // База приложений (оптимизирована для GitHub)
+            const appsCatalog = [
+                { 
+                    id: 'store', name: 'Магазин', icon: 'fa-store', system: true,
+                    content: `<h2>📦 Nexus Store</h2><div class="store-grid" id="storeGrid"></div>`
+                },
+                { 
+                    id: 'usb', name: 'Флешка/USB', icon: 'fa-usb',
+                    content: `<div class="usb-manager">
+                        <div class="usb-header">
+                            <i class="fas fa-usb usb-icon"></i>
+                            <h3>Подключенные устройства</h3>
+                            <button class="usb-btn" id="mountUSB">🔍 Сканировать USB</button>
+                        </div>
+                        <div class="file-list" id="usbFileList">
+                            <p style="text-align:center; color:#666;">Нажмите "Сканировать USB" чтобы увидеть содержимое флешки</p>
+                        </div>
+                        <div class="file-list" id="usbInfo" style="background:#e0f0ff;">
+                            <p><i class="fas fa-info-circle"></i> File System API работает в Яндекс Браузере и Chrome! Выберите вашу флешку.</p>
+                        </div>
+                    </div>`
+                },
+                { 
+                    id: 'snake', name: 'Змейка', icon: 'fa-robot',
+                    content: `<div class="game-container"><h2>🐍 Змейка</h2><div class="snake-grid" id="snakeGrid"></div><div class="game-controls"><button class="game-btn" id="newSnake">🔄 Новая игра</button><div>Счет: <span id="snakeScore">0</span></div></div></div>`
+                },
+                { 
+                    id: 'calc', name: 'Калькулятор', icon: 'fa-calculator',
+                    content: `<h3>Калькулятор</h3>
+                        <div class="calc-display" id="calcDisplay">0</div>
+                        <div class="calc-grid" id="calcButtons">
+                            <div class="calc-btn" data-val="7">7</div><div class="calc-btn" data-val="8">8</div><div class="calc-btn" data-val="9">9</div><div class="calc-btn" data-val="/">/</div>
+                            <div class="calc-btn" data-val="4">4</div><div class="calc-btn" data-val="5">5</div><div class="calc-btn" data-val="6">6</div><div class="calc-btn" data-val="*">*</div>
+                            <div class="calc-btn" data-val="1">1</div><div class="calc-btn" data-val="2">2</div><div class="calc-btn" data-val="3">3</div><div class="calc-btn" data-val="-">-</div>
+                            <div class="calc-btn" data-val="C">C</div><div class="calc-btn" data-val="0">0</div><div class="calc-btn" data-val="=">=</div><div class="calc-btn" data-val="+">+</div>
+                        </div>`
+                },
+                { 
+                    id: 'notes', name: 'Блокнот', icon: 'fa-pen',
+                    content: `<h3>Блокнот</h3><textarea class="notes-area" style="width:100%; height:300px; border-radius:20px; padding:15px;">Заметки...</textarea>`
+                },
+                { 
+                    id: 'files', name: 'Файлы', icon: 'fa-folder-open',
+                    content: `<div class="file-explorer"><h3>Локальные файлы</h3><p>📁 Документы</p><p>📁 Загрузки</p><p>📄 отчет.docx</p></div>`
+                },
+                { 
+                    id: 'github', name: 'GitHub', icon: 'fa-github',
+                    content: `<div style="text-align:center;"><h2><i class="fab fa-github"></i> NexusOS на GitHub</h2><p>⭐ Поставьте звезду проекту!</p><iframe src="https://ghbtns.com/github-btn.html?user=yourusername&repo=nexusos&type=star&count=true" frameborder="0" scrolling="0" width="150" height="20" style="margin:20px;"></iframe><p><button class="game-btn" onclick="window.open('https://github.com/yourusername/nexusos', '_blank')">Открыть репозиторий</button></p></div>`
+                }
+            ];
+
+            // Установленные приложения
+            let installedApps = ['store', 'usb', 'snake', 'calc', 'notes', 'files', 'github'];
+            
+            // Окна
+            let windows = [];
+            let activeWindowId = null;
+            let windowCounter = 0;
+
+            const desktop = document.getElementById('desktop');
+            const windowsContainer = document.getElementById('windowsContainer');
+            const windowListDiv = document.getElementById('windowList');
+            const body = document.body;
+
+            // Создание иконки
+            function createDesktopIcon(app) {
+                if (document.querySelector(`.desktop-icon[data-appid="${app.id}"]`)) return;
+
+                const icon = document.createElement('div');
+                icon.className = 'desktop-icon';
+                icon.dataset.appid = app.id;
+                icon.innerHTML = `<i class="fas ${app.icon}"></i><span>${app.name}</span>`;
+
+                // Перетаскивание иконки
+                let isDragging = false;
+                let startX, startY, originalLeft, originalTop;
+
+                icon.addEventListener('mousedown', (e) => {
+                    isDragging = true;
+                    startX = e.clientX;
+                    startY = e.clientY;
+                    
+                    const rect = icon.getBoundingClientRect();
+                    originalLeft = rect.left;
+                    originalTop = rect.top;
+                    
+                    icon.style.position = 'absolute';
+                    icon.style.left = originalLeft + 'px';
+                    icon.style.top = originalTop + 'px';
+                    icon.style.zIndex = '1000';
+                    body.classList.add('dragging');
+                });
+
+                document.addEventListener('mousemove', (e) => {
+                    if (!isDragging) return;
+                    
+                    const dx = e.clientX - startX;
+                    const dy = e.clientY - startY;
+                    
+                    icon.style.left = (originalLeft + dx) + 'px';
+                    icon.style.top = (originalTop + dy) + 'px';
+                });
+
+                document.addEventListener('mouseup', () => {
+                    if (!isDragging) return;
+                    isDragging = false;
+                    body.classList.remove('dragging');
+                    
+                    icon.style.position = '';
+                    icon.style.left = '';
+                    icon.style.top = '';
+                    icon.style.zIndex = '';
+                });
+
+                icon.addEventListener('dblclick', () => openAppWindow(app.id));
+
+                desktop.appendChild(icon);
+            }
+
+            function refreshDesktopIcons() {
+                desktop.innerHTML = '';
+                appsCatalog.forEach(app => {
+                    if (installedApps.includes(app.id)) {
+                        createDesktopIcon(app);
+                    }
+                });
+            }
+
+            // Открытие окна
+            function openAppWindow(appId) {
+                const app = appsCatalog.find(a => a.id === appId);
+                if (!app) return;
+
+                const winId = 'win_' + Date.now() + '_' + Math.random().toString(36).substr(2, 6);
+                const win = document.createElement('div');
+                win.className = 'app-window';
+                win.dataset.windowId = winId;
+                win.dataset.appId = appId;
+                
+                win.style.left = (100 + (windowCounter * 30) % 400) + 'px';
+                win.style.top = (80 + (windowCounter * 20) % 300) + 'px';
+                win.style.width = '720px';
+                win.style.height = '560px';
+                win.style.zIndex = 200 + windows.length;
+
+                const header = document.createElement('div');
+                header.className = 'window-header';
+                header.innerHTML = `<i class="fas ${app.icon}"></i> ${app.name} 
+                    <div class="win-controls">
+                        <span class="min-win"><i class="fas fa-minus"></i></span>
+                        <span class="close-win"><i class="fas fa-times"></i></span>
+                    </div>`;
+
+                const content = document.createElement('div');
+                content.className = 'window-content';
+                content.innerHTML = app.content;
+
+                win.appendChild(header);
+                win.appendChild(content);
+                windowsContainer.appendChild(win);
+
+                windows.push({ id: winId, appId, element: win });
+                windowCounter++;
+                updateWindowList();
+
+                // Перетаскивание окна
+                let drag = false, offX, offY;
+                
+                header.addEventListener('mousedown', (e) => {
+                    if (e.target.closest('.win-controls')) return;
+                    drag = true;
+                    offX = e.clientX - win.offsetLeft;
+                    offY = e.clientY - win.offsetTop;
+                    bringToFront(winId);
+                    body.classList.add('dragging');
+                });
+
+                document.addEventListener('mousemove', (e) => {
+                    if (!drag) return;
+                    win.style.left = (e.clientX - offX) + 'px';
+                    win.style.top = (e.clientY - offY) + 'px';
+                });
+
+                document.addEventListener('mouseup', () => {
+                    drag = false;
+                    body.classList.remove('dragging');
+                });
+
+                // Кнопки окна
+                header.querySelector('.close-win').addEventListener('click', () => closeWindow(winId));
+                header.querySelector('.min-win').addEventListener('click', () => {
+                    win.style.display = 'none';
+                    updateWindowList();
+                });
+
+                win.addEventListener('mousedown', () => bringToFront(winId));
+
+                // Инициализация приложений
+                if (appId === 'store') renderStoreInside(content);
+                if (appId === 'usb') initUSB(content);
+                if (appId === 'snake') initSnake(content);
+                if (appId === 'calc') initCalc(content);
+
+                bringToFront(winId);
+            }
+
+            function bringToFront(id) {
+                activeWindowId = id;
+                windows.forEach(w => w.element.style.zIndex = (w.id === id) ? 300 : 150);
+                updateWindowList();
+            }
+
+            function closeWindow(id) {
+                const idx = windows.findIndex(w => w.id === id);
+                if (idx !== -1) {
+                    windows[idx].element.remove();
+                    windows.splice(idx, 1);
+                }
+                updateWindowList();
+            }
+
+            function updateWindowList() {
+                windowListDiv.innerHTML = '';
+                windows.forEach(w => {
+                    const app = appsCatalog.find(a => a.id === w.appId);
+                    const chip = document.createElement('div');
+                    chip.className = 'window-chip' + (w.id === activeWindowId ? ' active-chip' : '');
+                    chip.innerHTML = `<i class="fas ${app.icon}"></i> ${app.name}`;
+                    chip.addEventListener('click', () => {
+                        if (w.element.style.display === 'none') w.element.style.display = 'flex';
+                        bringToFront(w.id);
+                    });
+                    windowListDiv.appendChild(chip);
+                });
+            }
+
+            // Магазин
+            function renderStoreInside(container) {
+                const grid = container.querySelector('#storeGrid');
+                if (!grid) return;
+
+                appsCatalog.forEach(app => {
+                    if (app.id === 'store') return;
+                    
+                    const card = document.createElement('div');
+                    card.className = 'store-item';
+                    card.innerHTML = `<i class="fas ${app.icon}" style="font-size:50px;"></i> <strong>${app.name}</strong>`;
+                    
+                    const btn = document.createElement('button');
+                    btn.className = 'install-btn';
+                    
+                    if (installedApps.includes(app.id)) {
+                        btn.innerText = '✓ Установлено';
+                        btn.disabled = true;
+                    } else {
+                        btn.innerText = '📥 Установить';
+                        btn.addEventListener('click', (e) => {
+                            e.stopPropagation();
+                            installedApps.push(app.id);
+                            createDesktopIcon(app);
+                            btn.innerText = '✓ Установлено';
+                            btn.disabled = true;
+                        });
+                    }
+                    card.appendChild(btn);
+                    grid.appendChild(card);
+                });
+            }
+
+            // USB/Флешка
+            async function initUSB(container) {
+                const fileList = container.querySelector('#usbFileList');
+                const mountBtn = container.querySelector('#mountUSB');
+                const usbIndicator = document.getElementById('usbIndicator');
+
+                if (!fileList || !mountBtn) return;
+
+                mountBtn.addEventListener('click', async () => {
+                    try {
+                        const dirHandle = await window.showDirectoryPicker({
+                            id: 'usb-drive',
+                            mode: 'read',
+                            startIn: 'desktop'
+                        });
+                        
+                        usbIndicator.style.color = '#00ff00';
+                        fileList.innerHTML = '<h3>📁 Содержимое:</h3>';
+                        
+                        for await (const entry of dirHandle.values()) {
+                            const item = document.createElement('div');
+                            item.className = 'file-item';
+                            item.innerHTML = `<i class="fas ${entry.kind === 'directory' ? 'fa-folder' : 'fa-file'}"></i> ${entry.name}`;
+                            
+                            if (entry.kind === 'file') {
+                                item.addEventListener('dblclick', async () => {
+                                    const file = await entry.getFile();
+                                    showNotification(`Файл: ${entry.name}, размер: ${file.size} байт`);
+                                });
+                            }
+                            
+                            fileList.appendChild(item);
+                        }
+                        
+                        showNotification('✅ Флешка подключена');
+                        
+                    } catch (err) {
+                        usbIndicator.style.color = '#ffaa00';
+                        fileList.innerHTML = '<p>❌ Не удалось прочитать флешку.</p>';
+                    }
+                });
+            }
+
+            // Змейка
+            function initSnake(container) {
+                const grid = container.querySelector('#snakeGrid');
+                const scoreSpan = container.querySelector('#snakeScore');
+                if (!grid) return;
+
+                const width = 15;
+                const height = 15;
+                let snake = [{x: 7, y: 7}];
+                let direction = 'right';
+                let food = {x: 10, y: 10};
+                let gameOver = false;
+                let gameInterval = null;
+                let score = 0;
+
+                function generateFood() {
+                    do {
+                        food = {
+                            x: Math.floor(Math.random() * width),
+                            y: Math.floor(Math.random() * height)
+                        };
+                    } while (snake.some(segment => segment.x === food.x && segment.y === food.y));
+                }
+
+                function drawSnake() {
+                    grid.innerHTML = '';
+                    for (let y = 0; y < height; y++) {
+                        for (let x = 0; x < width; x++) {
+                            const cell = document.createElement('div');
+                            cell.className = 'snake-cell';
+                            
+                            if (snake.some(segment => segment.x === x && segment.y === y)) {
+                                cell.classList.add('snake');
+                            }
+                            if (food.x === x && food.y === y) {
+                                cell.classList.add('food');
+                            }
+                            grid.appendChild(cell);
+                        }
+                    }
+                    if (scoreSpan) scoreSpan.innerText = score;
+                }
+
+                function moveSnake() {
+                    if (gameOver) return;
+
+                    const head = {...snake[0]};
+                    
+                    switch(direction) {
+                        case 'right': head.x++; break;
+                        case 'left': head.x--; break;
+                        case 'up': head.y--; break;
+                        case 'down': head.y++; break;
+                    }
+
+                    if (head.x < 0 || head.x >= width || head.y < 0 || head.y >= height) {
+                        gameOver = true;
+                        showNotification('💥 Игра окончена!');
+                        if (gameInterval) clearInterval(gameInterval);
+                        return;
+                    }
+
+                    if (snake.some(segment => segment.x === head.x && segment.y === head.y)) {
+                        gameOver = true;
+                        showNotification('💥 Игра окончена!');
+                        if (gameInterval) clearInterval(gameInterval);
+                        return;
+                    }
+
+                    snake.unshift(head);
+
+                    if (head.x === food.x && head.y === food.y) {
+                        score += 10;
+                        generateFood();
+                    } else {
+                        snake.pop();
+                    }
+
+                    drawSnake();
+                }
+
+                function newGame() {
+                    snake = [{x: 7, y: 7}];
+                    direction = 'right';
+                    score = 0;
+                    gameOver = false;
+                    generateFood();
+                    drawSnake();
+                    
+                    if (gameInterval) clearInterval(gameInterval);
+                    gameInterval = setInterval(moveSnake, 200);
+                }
+
+                generateFood();
+                drawSnake();
+                gameInterval = setInterval(moveSnake, 200);
+
+                const keyHandler = (e) => {
+                    if (gameOver) return;
+                    if (e.key === 'ArrowUp' && direction !== 'down') direction = 'up';
+                    if (e.key === 'ArrowDown' && direction !== 'up') direction = 'down';
+                    if (e.key === 'ArrowLeft' && direction !== 'right') direction = 'left';
+                    if (e.key === 'ArrowRight' && direction !== 'left') direction = 'right';
+                };
+                document.addEventListener('keydown', keyHandler);
+
+                container.querySelector('#newSnake')?.addEventListener('click', newGame);
+            }
+
+            // Калькулятор
+            function initCalc(container) {
+                const display = container.querySelector('#calcDisplay');
+                if (!display) return;
+                
+                let cur = '0';
+                const btns = container.querySelectorAll('.calc-btn');
+                
+                btns.forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        const val = e.target.dataset.val;
+                        if (val === 'C') cur = '0';
+                        else if (val === '=') {
+                            try {
+                                cur = eval(cur).toString();
+                            } catch {
+                                cur = 'Ошибка';
+                            }
+                        } else {
+                            if (cur === '0' && !'+-*/'.includes(val)) cur = val;
+                            else cur += val;
+                        }
+                        display.innerText = cur;
+                    });
+                });
+            }
+
+            // Уведомления
+            function showNotification(message) {
+                const notif = document.createElement('div');
+                notif.style.cssText = `
+                    position: fixed;
+                    bottom: 100px;
+                    right: 20px;
+                    background: #3a80c0;
+                    color: white;
+                    padding: 15px 30px;
+                    border-radius: 50px;
+                    box-shadow: 0 10px 30px black;
+                    z-index: 10000;
+                    animation: slideIn 0.3s;
+                `;
+                notif.innerText = message;
+                document.body.appendChild(notif);
+                
+                setTimeout(() => {
+                    notif.style.animation = 'slideOut 0.3s';
+                    setTimeout(() => notif.remove(), 300);
+                }, 2000);
+            }
+
+            // Инициализация
+            document.getElementById('startBtn').addEventListener('click', () => openAppWindow('store'));
+
+            refreshDesktopIcons();
+
+            // Часы
+            function updateTaskbarClock() {
+                document.getElementById('taskbarClock').innerText = new Date().toLocaleTimeString('ru-RU', {hour:'2-digit', minute:'2-digit'});
+            }
+            setInterval(updateTaskbarClock, 1000);
+            updateTaskbarClock();
+
+            // Добавляем meta для PWA
+            const metaTheme = document.createElement('meta');
+            metaTheme.name = 'theme-color';
+            metaTheme.content = '#1b4e7a';
+            document.head.appendChild(metaTheme);
+        })();
+    </script>
+</body>
+</html>
