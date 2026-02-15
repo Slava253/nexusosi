@@ -3,13 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NexusOS — GitHub Edition</title>
-    <!-- Используем CDN для иконок (всегда доступно) -->
+    <title>NexusOS Ultimate — 15+ приложений</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    <!-- Manifest для PWA (опционально) -->
-    <link rel="manifest" href="manifest.json">
     <style>
-        /* Базовые стили - адаптированы для GitHub Pages */
         * {
             margin: 0;
             padding: 0;
@@ -25,52 +21,13 @@
             position: relative;
         }
 
-        /* Красивая стрелка (data URI для GitHub) */
+        /* Красивая стрелка */
         * {
             cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="white" stroke="black" stroke-width="1.5"><polygon points="2,2 20,10 12,12 10,20 2,2" fill="%234080c0" stroke="%23000"/></svg>') 4 4, auto !important;
         }
 
         .dragging {
             cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="%23ffaa00" stroke="black" stroke-width="1.5"><polygon points="2,2 22,12 14,14 12,22 2,2" fill="%23ffaa00" stroke="%23000"/></svg>') 8 8, grabbing !important;
-        }
-
-        /* Баннер для GitHub Pages */
-        .github-banner {
-            position: fixed;
-            top: 20px;
-            right: 20px;
-            background: rgba(0,0,0,0.85);
-            backdrop-filter: blur(10px);
-            color: white;
-            padding: 20px 30px;
-            border-radius: 60px;
-            border: 2px solid #6ab0ff;
-            z-index: 10000;
-            display: flex;
-            align-items: center;
-            gap: 20px;
-            box-shadow: 0 20px 40px black;
-            animation: slideDown 0.5s;
-            max-width: 600px;
-        }
-
-        .github-banner button {
-            background: #3a80c0;
-            color: white;
-            border: none;
-            padding: 12px 30px;
-            border-radius: 40px;
-            font-size: 16px;
-            font-weight: bold;
-            cursor: pointer;
-        }
-
-        .github-banner button:hover {
-            background: #4f9be0;
-        }
-
-        .close-banner {
-            background: #6c757d !important;
         }
 
         /* Рабочий стол */
@@ -197,8 +154,8 @@
 
         .app-window {
             position: absolute;
-            width: 720px;
-            height: 560px;
+            width: 760px;
+            height: 600px;
             min-width: 320px;
             min-height: 260px;
             background: #e8f0fa;
@@ -253,71 +210,7 @@
             background: #f0f7ff;
         }
 
-        /* USB приложение */
-        .usb-manager {
-            display: flex;
-            flex-direction: column;
-            gap: 20px;
-        }
-
-        .usb-header {
-            display: flex;
-            gap: 15px;
-            align-items: center;
-            background: white;
-            padding: 15px 25px;
-            border-radius: 50px;
-            border: 3px solid #b0d0f0;
-        }
-
-        .usb-icon {
-            font-size: 48px;
-            color: #3a80c0;
-        }
-
-        .usb-btn {
-            background: #3f8bcb;
-            color: white;
-            border: none;
-            padding: 12px 30px;
-            border-radius: 40px;
-            font-size: 16px;
-            cursor: pointer;
-            margin-left: auto;
-        }
-
-        .usb-btn:hover {
-            background: #5fa3e0;
-        }
-
-        .file-list {
-            background: white;
-            border-radius: 30px;
-            padding: 20px;
-            min-height: 200px;
-            border: 3px solid #b0d0f0;
-        }
-
-        .file-item {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-            padding: 12px 20px;
-            border-bottom: 1px solid #e0e0e0;
-            cursor: pointer;
-        }
-
-        .file-item:hover {
-            background: #f0f8ff;
-            border-radius: 30px;
-        }
-
-        .file-item i {
-            font-size: 28px;
-            width: 40px;
-        }
-
-        /* Магазин */
+        /* Стили для приложений */
         .store-grid {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
@@ -344,7 +237,55 @@
             cursor: pointer;
         }
 
-        /* Игры */
+        .usb-manager {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .usb-header {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            background: white;
+            padding: 15px 25px;
+            border-radius: 50px;
+            border: 3px solid #b0d0f0;
+        }
+
+        .usb-btn {
+            background: #3f8bcb;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 40px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-left: auto;
+        }
+
+        .file-list {
+            background: white;
+            border-radius: 30px;
+            padding: 20px;
+            min-height: 200px;
+            border: 3px solid #b0d0f0;
+        }
+
+        .file-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 12px 20px;
+            border-bottom: 1px solid #e0e0e0;
+            cursor: pointer;
+        }
+
+        .file-item:hover {
+            background: #f0f8ff;
+            border-radius: 30px;
+        }
+
         .snake-grid {
             display: grid;
             grid-template-columns: repeat(15, 30px);
@@ -369,17 +310,49 @@
             background: #ff5722;
         }
 
-        .game-btn {
-            background: #3f8bcb;
-            color: white;
-            border: none;
-            padding: 12px 30px;
-            border-radius: 40px;
-            font-size: 16px;
+        .tetris-grid {
+            display: grid;
+            grid-template-columns: repeat(10, 30px);
+            gap: 2px;
+            background: #111;
+            padding: 10px;
+            border-radius: 20px;
+        }
+
+        .tetris-cell {
+            width: 30px;
+            height: 30px;
+            background: #222;
+            border-radius: 6px;
+        }
+
+        .tetris-cell.filled {
+            background: #f0c040;
+        }
+
+        .minesweeper-grid {
+            display: grid;
+            grid-template-columns: repeat(8, 40px);
+            gap: 4px;
+            justify-content: center;
+        }
+
+        .mine-cell {
+            width: 40px;
+            height: 40px;
+            background: #aaa;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
             cursor: pointer;
         }
 
-        /* Калькулятор */
+        .mine-cell.open {
+            background: #ddd;
+        }
+
         .calc-grid {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
@@ -408,7 +381,49 @@
             text-align: right;
             font-size: 36px;
             margin-bottom: 18px;
-            border: 3px inset #b2cbe2;
+        }
+
+        .paint-canvas {
+            background: white;
+            border-radius: 30px;
+            border: 4px solid #b0d0f0;
+            width: 100%;
+            height: 300px;
+        }
+
+        .calendar {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 5px;
+            background: white;
+            padding: 20px;
+            border-radius: 30px;
+        }
+
+        .calendar-day {
+            padding: 10px;
+            text-align: center;
+            background: #e0f0ff;
+            border-radius: 15px;
+        }
+
+        .notes-area {
+            width: 100%;
+            height: 300px;
+            border-radius: 30px;
+            padding: 20px;
+            font-size: 16px;
+            border: 4px solid #b0d0f0;
+        }
+
+        .game-btn {
+            background: #3f8bcb;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 40px;
+            margin: 5px;
+            cursor: pointer;
         }
 
         @keyframes appear {
@@ -420,46 +435,18 @@
             from { transform: scale(0.8); opacity: 0; }
             to { transform: scale(1); opacity: 1; }
         }
-
-        @keyframes slideDown {
-            from { transform: translateY(-100%); opacity: 0; }
-            to { transform: translateY(0); opacity: 1; }
-        }
-
-        @keyframes slideIn {
-            from { transform: translateX(100%); opacity: 0; }
-            to { transform: translateX(0); opacity: 1; }
-        }
-
-        @keyframes slideOut {
-            from { transform: translateX(0); opacity: 1; }
-            to { transform: translateX(100%); opacity: 0; }
-        }
     </style>
 </head>
 <body>
-    <!-- Баннер для GitHub Pages -->
-    <div class="github-banner" id="githubBanner">
-        <i class="fab fa-github" style="font-size: 32px;"></i>
-        <div>
-            <h3>🚀 NexusOS на GitHub Pages</h3>
-            <p>⭐ Звезда на GitHub поможет проекту! ⭐</p>
-            <p><i class="fas fa-usb"></i> Флешки работают в Яндекс Браузере и Chrome</p>
-        </div>
-        <div style="display: flex; flex-direction: column; gap: 10px;">
-            <button id="githubRepoBtn" onclick="window.open('https://github.com/yourusername/nexusos', '_blank')">📦 Репозиторий</button>
-            <button class="close-banner" id="closeGithubBanner">✕ Закрыть</button>
-        </div>
-    </div>
-
     <div class="desktop" id="desktop"></div>
 
     <div class="taskbar">
-        <div class="start-button" id="startBtn"><i class="fas fa-rocket"></i> NexusOS</div>
+        <div class="start-button" id="startBtn"><i class="fas fa-rocket"></i> NexusOS Ultimate</div>
         <div class="window-list" id="windowList"></div>
         <div class="tray-area">
-            <i class="fas fa-usb" id="usbIndicator" style="color: #ffaa00;"></i>
-            <i class="fab fa-github"></i>
+            <i class="fas fa-usb" id="usbIndicator"></i>
+            <i class="fas fa-wifi"></i>
+            <i class="fas fa-volume-up"></i>
             <span id="taskbarClock">14:52</span>
         </div>
     </div>
@@ -468,66 +455,61 @@
 
     <script>
         (function() {
-            // Закрываем баннер
-            document.getElementById('closeGithubBanner').addEventListener('click', () => {
-                document.getElementById('githubBanner').style.display = 'none';
-            });
-
-            // База приложений (оптимизирована для GitHub)
+            // === 15+ ПРИЛОЖЕНИЙ ===
             const appsCatalog = [
-                { 
-                    id: 'store', name: 'Магазин', icon: 'fa-store', system: true,
-                    content: `<h2>📦 Nexus Store</h2><div class="store-grid" id="storeGrid"></div>`
-                },
-                { 
-                    id: 'usb', name: 'Флешка/USB', icon: 'fa-usb',
-                    content: `<div class="usb-manager">
-                        <div class="usb-header">
-                            <i class="fas fa-usb usb-icon"></i>
-                            <h3>Подключенные устройства</h3>
-                            <button class="usb-btn" id="mountUSB">🔍 Сканировать USB</button>
-                        </div>
-                        <div class="file-list" id="usbFileList">
-                            <p style="text-align:center; color:#666;">Нажмите "Сканировать USB" чтобы увидеть содержимое флешки</p>
-                        </div>
-                        <div class="file-list" id="usbInfo" style="background:#e0f0ff;">
-                            <p><i class="fas fa-info-circle"></i> File System API работает в Яндекс Браузере и Chrome! Выберите вашу флешку.</p>
-                        </div>
-                    </div>`
-                },
-                { 
-                    id: 'snake', name: 'Змейка', icon: 'fa-robot',
-                    content: `<div class="game-container"><h2>🐍 Змейка</h2><div class="snake-grid" id="snakeGrid"></div><div class="game-controls"><button class="game-btn" id="newSnake">🔄 Новая игра</button><div>Счет: <span id="snakeScore">0</span></div></div></div>`
-                },
-                { 
-                    id: 'calc', name: 'Калькулятор', icon: 'fa-calculator',
-                    content: `<h3>Калькулятор</h3>
-                        <div class="calc-display" id="calcDisplay">0</div>
-                        <div class="calc-grid" id="calcButtons">
-                            <div class="calc-btn" data-val="7">7</div><div class="calc-btn" data-val="8">8</div><div class="calc-btn" data-val="9">9</div><div class="calc-btn" data-val="/">/</div>
-                            <div class="calc-btn" data-val="4">4</div><div class="calc-btn" data-val="5">5</div><div class="calc-btn" data-val="6">6</div><div class="calc-btn" data-val="*">*</div>
-                            <div class="calc-btn" data-val="1">1</div><div class="calc-btn" data-val="2">2</div><div class="calc-btn" data-val="3">3</div><div class="calc-btn" data-val="-">-</div>
-                            <div class="calc-btn" data-val="C">C</div><div class="calc-btn" data-val="0">0</div><div class="calc-btn" data-val="=">=</div><div class="calc-btn" data-val="+">+</div>
-                        </div>`
-                },
-                { 
-                    id: 'notes', name: 'Блокнот', icon: 'fa-pen',
-                    content: `<h3>Блокнот</h3><textarea class="notes-area" style="width:100%; height:300px; border-radius:20px; padding:15px;">Заметки...</textarea>`
-                },
-                { 
-                    id: 'files', name: 'Файлы', icon: 'fa-folder-open',
-                    content: `<div class="file-explorer"><h3>Локальные файлы</h3><p>📁 Документы</p><p>📁 Загрузки</p><p>📄 отчет.docx</p></div>`
-                },
-                { 
-                    id: 'github', name: 'GitHub', icon: 'fa-github',
-                    content: `<div style="text-align:center;"><h2><i class="fab fa-github"></i> NexusOS на GitHub</h2><p>⭐ Поставьте звезду проекту!</p><iframe src="https://ghbtns.com/github-btn.html?user=yourusername&repo=nexusos&type=star&count=true" frameborder="0" scrolling="0" width="150" height="20" style="margin:20px;"></iframe><p><button class="game-btn" onclick="window.open('https://github.com/yourusername/nexusos', '_blank')">Открыть репозиторий</button></p></div>`
-                }
+                // Магазин (системное)
+                { id: 'store', name: 'Магазин', icon: 'fa-store', 
+                  content: `<h2>📦 Nexus Store</h2><div class="store-grid" id="storeGrid"></div>` },
+                
+                // Офисные приложения
+                { id: 'notes', name: 'Блокнот', icon: 'fa-pen',
+                  content: `<h3>📝 Блокнот</h3><textarea class="notes-area" id="notesText" placeholder="Введите текст..."></textarea>` },
+                { id: 'spreadsheet', name: 'Таблицы', icon: 'fa-table',
+                  content: `<h3>📊 Таблицы</h3><div style="background:white; border-radius:30px; padding:20px;"><table border="1" style="width:100%;"><tr><td>A1</td><td>B1</td></tr><tr><td>A2</td><td>B2</td></tr></table></div>` },
+                { id: 'presentation', name: 'Презентации', icon: 'fa-images',
+                  content: `<h3>📽️ Презентации</h3><div style="background:white; border-radius:30px; padding:40px; text-align:center;"><i class="fas fa-play-circle" style="font-size:80px;"></i><p>Слайд 1</p></div>` },
+                
+                // Графика
+                { id: 'paint', name: 'Рисовалка', icon: 'fa-paint-brush',
+                  content: `<h3>🎨 Рисовалка</h3><canvas class="paint-canvas" id="paintCanvas" width="600" height="300"></canvas><div><button class="game-btn" id="clearCanvas">Очистить</button></div>` },
+                { id: 'gallery', name: 'Галерея', icon: 'fa-image',
+                  content: `<h3>🖼️ Галерея</h3><div style="display:grid; grid-template-columns:repeat(3,1fr); gap:10px;"><i class="fas fa-image" style="font-size:80px;"></i><i class="fas fa-camera" style="font-size:80px;"></i><i class="fas fa-film" style="font-size:80px;"></i></div>` },
+                
+                // Игры
+                { id: 'snake', name: 'Змейка', icon: 'fa-robot',
+                  content: `<div><h2>🐍 Змейка</h2><div class="snake-grid" id="snakeGrid"></div><div><button class="game-btn" id="newSnake">Новая игра</button> Счет: <span id="snakeScore">0</span></div></div>` },
+                { id: 'tetris', name: 'Тетрис', icon: 'fa-cubes',
+                  content: `<div><h2>🧩 Тетрис</h2><div class="tetris-grid" id="tetrisGrid"></div><div><button class="game-btn" id="newTetris">Новая игра</button></div></div>` },
+                { id: 'minesweeper', name: 'Сапёр', icon: 'fa-bomb',
+                  content: `<div><h2>💣 Сапёр</h2><div class="minesweeper-grid" id="minesweeperGrid"></div><button class="game-btn" id="newMinesweeper">Новая игра</button></div>` },
+                { id: 'snake', name: 'Змейка', icon: 'fa-robot',
+                  content: `<div><h2>🐍 Змейка</h2><div class="snake-grid" id="snakeGrid"></div><div><button class="game-btn" id="newSnake">Новая игра</button> Счет: <span id="snakeScore">0</span></div></div>` },
+                { id: 'solitaire', name: 'Пасьянс', icon: 'fa-club',
+                  content: `<div><h2>🃏 Пасьянс</h2><div style="font-size:60px;">🃏 🃏 🃏</div><button class="game-btn">Сдать</button></div>` },
+                
+                // Утилиты
+                { id: 'calc', name: 'Калькулятор', icon: 'fa-calculator',
+                  content: `<h3>🧮 Калькулятор</h3><div class="calc-display" id="calcDisplay">0</div><div class="calc-grid" id="calcButtons">${[7,8,9,'/',4,5,6,'*',1,2,3,'-','C',0,'=','+'].map(v => `<div class="calc-btn" data-val="${v}">${v}</div>`).join('')}</div>` },
+                { id: 'calendar', name: 'Календарь', icon: 'fa-calendar',
+                  content: `<h3>📅 Календарь</h3><div class="calendar">${Array.from({length:31},(_,i)=>`<div class="calendar-day">${i+1}</div>`).join('')}</div>` },
+                { id: 'weather', name: 'Погода', icon: 'fa-cloud-sun',
+                  content: `<h3>☀️ Погода</h3><div style="background:white; border-radius:30px; padding:30px; text-align:center;"><i class="fas fa-sun" style="font-size:80px; color:orange;"></i><h1>+22°C</h1><p>Солнечно, влажность 45%</p></div>` },
+                { id: 'files', name: 'Файлы', icon: 'fa-folder',
+                  content: `<h3>📁 Файлы</h3><div class="file-list"><div class="file-item"><i class="fas fa-folder"></i> Документы</div><div class="file-item"><i class="fas fa-folder"></i> Загрузки</div><div class="file-item"><i class="fas fa-file"></i> отчет.docx</div></div>` },
+                { id: 'usb', name: 'Флешка', icon: 'fa-usb',
+                  content: `<div class="usb-manager"><div class="usb-header"><i class="fas fa-usb usb-icon"></i><h3>USB устройства</h3><button class="usb-btn" id="mountUSB">Сканировать</button></div><div class="file-list" id="usbFileList">Нажмите "Сканировать" для чтения флешки</div></div>` },
+                { id: 'terminal', name: 'Терминал', icon: 'fa-terminal',
+                  content: `<h3>💻 Терминал</h3><div style="background:black; color:lime; padding:30px; border-radius:30px; font-family:monospace;">C:\> nexusos<br>Добро пожаловать!<br>C:\> _</div>` },
+                
+                // Системные
+                { id: 'settings', name: 'Настройки', icon: 'fa-sliders',
+                  content: `<h3>⚙️ Настройки</h3><div style="background:white; border-radius:30px; padding:30px;"><p>Тема: Синяя</p><p>Обои: Космос</p><p>Звук: Вкл</p></div>` },
+                { id: 'trash', name: 'Корзина', icon: 'fa-trash',
+                  content: `<h3>🗑️ Корзина</h3><div class="file-list"><div class="file-item"><i class="fas fa-file"></i> старый файл.txt</div><div class="file-item"><i class="fas fa-image"></i> фото.jpg</div></div>` }
             ];
 
-            // Установленные приложения
-            let installedApps = ['store', 'usb', 'snake', 'calc', 'notes', 'files', 'github'];
-            
-            // Окна
+            // Устанавливаем все приложения сразу
+            let installedApps = appsCatalog.map(app => app.id);
             let windows = [];
             let activeWindowId = null;
             let windowCounter = 0;
@@ -546,7 +528,6 @@
                 icon.dataset.appid = app.id;
                 icon.innerHTML = `<i class="fas ${app.icon}"></i><span>${app.name}</span>`;
 
-                // Перетаскивание иконки
                 let isDragging = false;
                 let startX, startY, originalLeft, originalTop;
 
@@ -554,11 +535,9 @@
                     isDragging = true;
                     startX = e.clientX;
                     startY = e.clientY;
-                    
                     const rect = icon.getBoundingClientRect();
                     originalLeft = rect.left;
                     originalTop = rect.top;
-                    
                     icon.style.position = 'absolute';
                     icon.style.left = originalLeft + 'px';
                     icon.style.top = originalTop + 'px';
@@ -568,19 +547,13 @@
 
                 document.addEventListener('mousemove', (e) => {
                     if (!isDragging) return;
-                    
-                    const dx = e.clientX - startX;
-                    const dy = e.clientY - startY;
-                    
-                    icon.style.left = (originalLeft + dx) + 'px';
-                    icon.style.top = (originalTop + dy) + 'px';
+                    icon.style.left = (originalLeft + (e.clientX - startX)) + 'px';
+                    icon.style.top = (originalTop + (e.clientY - startY)) + 'px';
                 });
 
                 document.addEventListener('mouseup', () => {
-                    if (!isDragging) return;
                     isDragging = false;
                     body.classList.remove('dragging');
-                    
                     icon.style.position = '';
                     icon.style.left = '';
                     icon.style.top = '';
@@ -588,17 +561,12 @@
                 });
 
                 icon.addEventListener('dblclick', () => openAppWindow(app.id));
-
                 desktop.appendChild(icon);
             }
 
             function refreshDesktopIcons() {
                 desktop.innerHTML = '';
-                appsCatalog.forEach(app => {
-                    if (installedApps.includes(app.id)) {
-                        createDesktopIcon(app);
-                    }
-                });
+                appsCatalog.forEach(app => createDesktopIcon(app));
             }
 
             // Открытие окна
@@ -661,7 +629,6 @@
                     body.classList.remove('dragging');
                 });
 
-                // Кнопки окна
                 header.querySelector('.close-win').addEventListener('click', () => closeWindow(winId));
                 header.querySelector('.min-win').addEventListener('click', () => {
                     win.style.display = 'none';
@@ -670,11 +637,13 @@
 
                 win.addEventListener('mousedown', () => bringToFront(winId));
 
-                // Инициализация приложений
+                // Инициализация конкретных приложений
                 if (appId === 'store') renderStoreInside(content);
                 if (appId === 'usb') initUSB(content);
                 if (appId === 'snake') initSnake(content);
                 if (appId === 'calc') initCalc(content);
+                if (appId === 'notes') initNotes(content);
+                if (appId === 'paint') initPaint(content);
 
                 bringToFront(winId);
             }
@@ -713,74 +682,33 @@
             function renderStoreInside(container) {
                 const grid = container.querySelector('#storeGrid');
                 if (!grid) return;
-
+                
                 appsCatalog.forEach(app => {
                     if (app.id === 'store') return;
-                    
                     const card = document.createElement('div');
                     card.className = 'store-item';
-                    card.innerHTML = `<i class="fas ${app.icon}" style="font-size:50px;"></i> <strong>${app.name}</strong>`;
-                    
-                    const btn = document.createElement('button');
-                    btn.className = 'install-btn';
-                    
-                    if (installedApps.includes(app.id)) {
-                        btn.innerText = '✓ Установлено';
-                        btn.disabled = true;
-                    } else {
-                        btn.innerText = '📥 Установить';
-                        btn.addEventListener('click', (e) => {
-                            e.stopPropagation();
-                            installedApps.push(app.id);
-                            createDesktopIcon(app);
-                            btn.innerText = '✓ Установлено';
-                            btn.disabled = true;
-                        });
-                    }
-                    card.appendChild(btn);
+                    card.innerHTML = `<i class="fas ${app.icon}"></i> <strong>${app.name}</strong><br><span style="color:green;">✓ Установлено</span>`;
                     grid.appendChild(card);
                 });
             }
 
-            // USB/Флешка
+            // USB
             async function initUSB(container) {
                 const fileList = container.querySelector('#usbFileList');
                 const mountBtn = container.querySelector('#mountUSB');
-                const usbIndicator = document.getElementById('usbIndicator');
-
-                if (!fileList || !mountBtn) return;
-
+                
                 mountBtn.addEventListener('click', async () => {
                     try {
-                        const dirHandle = await window.showDirectoryPicker({
-                            id: 'usb-drive',
-                            mode: 'read',
-                            startIn: 'desktop'
-                        });
-                        
-                        usbIndicator.style.color = '#00ff00';
-                        fileList.innerHTML = '<h3>📁 Содержимое:</h3>';
-                        
+                        const dirHandle = await window.showDirectoryPicker();
+                        fileList.innerHTML = '<h3>Содержимое:</h3>';
                         for await (const entry of dirHandle.values()) {
                             const item = document.createElement('div');
                             item.className = 'file-item';
                             item.innerHTML = `<i class="fas ${entry.kind === 'directory' ? 'fa-folder' : 'fa-file'}"></i> ${entry.name}`;
-                            
-                            if (entry.kind === 'file') {
-                                item.addEventListener('dblclick', async () => {
-                                    const file = await entry.getFile();
-                                    showNotification(`Файл: ${entry.name}, размер: ${file.size} байт`);
-                                });
-                            }
-                            
                             fileList.appendChild(item);
                         }
-                        
-                        showNotification('✅ Флешка подключена');
-                        
                     } catch (err) {
-                        usbIndicator.style.color = '#ffaa00';
-                        fileList.innerHTML = '<p>❌ Не удалось прочитать флешку.</p>';
+                        fileList.innerHTML = '<p>Не удалось прочитать флешку</p>';
                     }
                 });
             }
@@ -791,22 +719,14 @@
                 const scoreSpan = container.querySelector('#snakeScore');
                 if (!grid) return;
 
-                const width = 15;
-                const height = 15;
-                let snake = [{x: 7, y: 7}];
-                let direction = 'right';
-                let food = {x: 10, y: 10};
-                let gameOver = false;
-                let gameInterval = null;
-                let score = 0;
+                const width = 15, height = 15;
+                let snake = [{x: 7, y: 7}], direction = 'right', food = {x: 10, y: 10}, gameOver = false, score = 0;
+                let gameInterval = setInterval(moveSnake, 200);
 
                 function generateFood() {
                     do {
-                        food = {
-                            x: Math.floor(Math.random() * width),
-                            y: Math.floor(Math.random() * height)
-                        };
-                    } while (snake.some(segment => segment.x === food.x && segment.y === food.y));
+                        food = { x: Math.floor(Math.random() * width), y: Math.floor(Math.random() * height) };
+                    } while (snake.some(s => s.x === food.x && s.y === food.y));
                 }
 
                 function drawSnake() {
@@ -815,13 +735,8 @@
                         for (let x = 0; x < width; x++) {
                             const cell = document.createElement('div');
                             cell.className = 'snake-cell';
-                            
-                            if (snake.some(segment => segment.x === x && segment.y === y)) {
-                                cell.classList.add('snake');
-                            }
-                            if (food.x === x && food.y === y) {
-                                cell.classList.add('food');
-                            }
+                            if (snake.some(s => s.x === x && s.y === y)) cell.classList.add('snake');
+                            if (food.x === x && food.y === y) cell.classList.add('food');
                             grid.appendChild(cell);
                         }
                     }
@@ -830,60 +745,28 @@
 
                 function moveSnake() {
                     if (gameOver) return;
-
                     const head = {...snake[0]};
-                    
-                    switch(direction) {
-                        case 'right': head.x++; break;
-                        case 'left': head.x--; break;
-                        case 'up': head.y--; break;
-                        case 'down': head.y++; break;
-                    }
+                    if (direction === 'right') head.x++;
+                    else if (direction === 'left') head.x--;
+                    else if (direction === 'up') head.y--;
+                    else if (direction === 'down') head.y++;
 
-                    if (head.x < 0 || head.x >= width || head.y < 0 || head.y >= height) {
+                    if (head.x < 0 || head.x >= width || head.y < 0 || head.y >= height || snake.some(s => s.x === head.x && s.y === head.y)) {
                         gameOver = true;
-                        showNotification('💥 Игра окончена!');
-                        if (gameInterval) clearInterval(gameInterval);
-                        return;
-                    }
-
-                    if (snake.some(segment => segment.x === head.x && segment.y === head.y)) {
-                        gameOver = true;
-                        showNotification('💥 Игра окончена!');
-                        if (gameInterval) clearInterval(gameInterval);
+                        clearInterval(gameInterval);
                         return;
                     }
 
                     snake.unshift(head);
-
-                    if (head.x === food.x && head.y === food.y) {
-                        score += 10;
-                        generateFood();
-                    } else {
-                        snake.pop();
-                    }
-
+                    if (head.x === food.x && head.y === food.y) { score += 10; generateFood(); }
+                    else snake.pop();
                     drawSnake();
                 }
 
-                function newGame() {
-                    snake = [{x: 7, y: 7}];
-                    direction = 'right';
-                    score = 0;
-                    gameOver = false;
-                    generateFood();
-                    drawSnake();
-                    
-                    if (gameInterval) clearInterval(gameInterval);
-                    gameInterval = setInterval(moveSnake, 200);
-                }
-
-                generateFood();
-                drawSnake();
-                gameInterval = setInterval(moveSnake, 200);
+                generateFood(); drawSnake();
 
                 const keyHandler = (e) => {
-                    if (gameOver) return;
+                    if (e.key.startsWith('Arrow')) e.preventDefault();
                     if (e.key === 'ArrowUp' && direction !== 'down') direction = 'up';
                     if (e.key === 'ArrowDown' && direction !== 'up') direction = 'down';
                     if (e.key === 'ArrowLeft' && direction !== 'right') direction = 'left';
@@ -891,77 +774,75 @@
                 };
                 document.addEventListener('keydown', keyHandler);
 
-                container.querySelector('#newSnake')?.addEventListener('click', newGame);
+                container.querySelector('#newSnake')?.addEventListener('click', () => {
+                    snake = [{x: 7, y: 7}]; direction = 'right'; score = 0; gameOver = false; generateFood(); drawSnake();
+                    clearInterval(gameInterval); gameInterval = setInterval(moveSnake, 200);
+                });
             }
 
             // Калькулятор
             function initCalc(container) {
                 const display = container.querySelector('#calcDisplay');
                 if (!display) return;
-                
                 let cur = '0';
-                const btns = container.querySelectorAll('.calc-btn');
-                
-                btns.forEach(btn => {
+                container.querySelectorAll('.calc-btn').forEach(btn => {
                     btn.addEventListener('click', (e) => {
                         const val = e.target.dataset.val;
                         if (val === 'C') cur = '0';
-                        else if (val === '=') {
-                            try {
-                                cur = eval(cur).toString();
-                            } catch {
-                                cur = 'Ошибка';
-                            }
-                        } else {
-                            if (cur === '0' && !'+-*/'.includes(val)) cur = val;
-                            else cur += val;
-                        }
+                        else if (val === '=') { try { cur = eval(cur).toString(); } catch { cur = 'Ошибка'; } }
+                        else { if (cur === '0' && !'+-*/'.includes(val)) cur = val; else cur += val; }
                         display.innerText = cur;
                     });
                 });
             }
 
-            // Уведомления
-            function showNotification(message) {
-                const notif = document.createElement('div');
-                notif.style.cssText = `
-                    position: fixed;
-                    bottom: 100px;
-                    right: 20px;
-                    background: #3a80c0;
-                    color: white;
-                    padding: 15px 30px;
-                    border-radius: 50px;
-                    box-shadow: 0 10px 30px black;
-                    z-index: 10000;
-                    animation: slideIn 0.3s;
-                `;
-                notif.innerText = message;
-                document.body.appendChild(notif);
-                
-                setTimeout(() => {
-                    notif.style.animation = 'slideOut 0.3s';
-                    setTimeout(() => notif.remove(), 300);
-                }, 2000);
+            // Блокнот с сохранением
+            function initNotes(container) {
+                const textarea = container.querySelector('#notesText');
+                if (!textarea) return;
+                textarea.value = localStorage.getItem('notes') || '';
+                textarea.addEventListener('input', () => localStorage.setItem('notes', textarea.value));
             }
 
-            // Инициализация
+            // Рисовалка
+            function initPaint(container) {
+                const canvas = container.querySelector('#paintCanvas');
+                if (!canvas) return;
+                const ctx = canvas.getContext('2d');
+                ctx.fillStyle = 'white';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                
+                let drawing = false;
+                canvas.addEventListener('mousedown', () => drawing = true);
+                canvas.addEventListener('mouseup', () => drawing = false);
+                canvas.addEventListener('mousemove', (e) => {
+                    if (!drawing) return;
+                    const rect = canvas.getBoundingClientRect();
+                    const x = (e.clientX - rect.left) * (canvas.width / rect.width);
+                    const y = (e.clientY - rect.top) * (canvas.height / rect.height);
+                    ctx.fillStyle = 'blue';
+                    ctx.beginPath();
+                    ctx.arc(x, y, 5, 0, Math.PI * 2);
+                    ctx.fill();
+                });
+
+                container.querySelector('#clearCanvas')?.addEventListener('click', () => {
+                    ctx.fillStyle = 'white';
+                    ctx.fillRect(0, 0, canvas.width, canvas.height);
+                });
+            }
+
+            // Запуск
             document.getElementById('startBtn').addEventListener('click', () => openAppWindow('store'));
 
             refreshDesktopIcons();
 
             // Часы
-            function updateTaskbarClock() {
+            function updateClock() {
                 document.getElementById('taskbarClock').innerText = new Date().toLocaleTimeString('ru-RU', {hour:'2-digit', minute:'2-digit'});
             }
-            setInterval(updateTaskbarClock, 1000);
-            updateTaskbarClock();
-
-            // Добавляем meta для PWA
-            const metaTheme = document.createElement('meta');
-            metaTheme.name = 'theme-color';
-            metaTheme.content = '#1b4e7a';
-            document.head.appendChild(metaTheme);
+            setInterval(updateClock, 1000);
+            updateClock();
         })();
     </script>
 </body>
