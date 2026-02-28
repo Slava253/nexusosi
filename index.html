@@ -1,9 +1,10 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NexusOS Ultimate — 15+ приложений</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>NexusOS — For PC & Tablet</title>
+    <!-- Font Awesome 6 -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <style>
         * {
@@ -12,28 +13,116 @@
             box-sizing: border-box;
             font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
             user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        :root {
+            --bg-gradient: linear-gradient(135deg, #0a2a44, #1b4e7a);
+            --taskbar-bg: rgba(10, 40, 60, 0.85);
+            --window-bg: #e8f0fa;
+            --accent: #4a9eff;
+            --accent-dark: #2a7f8c;
+            --text-light: white;
+            --text-dark: #123f60;
         }
 
         body {
-            background: linear-gradient(135deg, #0a2a44, #1b4e7a);
+            background: var(--bg-gradient);
             height: 100vh;
             overflow: hidden;
             position: relative;
         }
 
-        /* Красивая стрелка */
-        * {
-            cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="white" stroke="black" stroke-width="1.5"><polygon points="2,2 20,10 12,12 10,20 2,2" fill="%234080c0" stroke="%23000"/></svg>') 4 4, auto !important;
+        /* Tablet & Mobile Optimizations */
+        @media (max-width: 768px) {
+            .desktop-icon {
+                width: 80px !important;
+                padding: 10px 3px !important;
+            }
+            .desktop-icon i {
+                font-size: 40px !important;
+            }
+            .taskbar {
+                height: 56px !important;
+                padding: 0 15px !important;
+            }
+            .start-button {
+                padding: 8px 20px !important;
+                font-size: 16px !important;
+            }
+            .window-chip {
+                padding: 8px 18px !important;
+            }
+            .app-window {
+                width: 90vw !important;
+                height: 80vh !important;
+            }
         }
 
-        .dragging {
-            cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="%23ffaa00" stroke="black" stroke-width="1.5"><polygon points="2,2 22,12 14,14 12,22 2,2" fill="%23ffaa00" stroke="%23000"/></svg>') 8 8, grabbing !important;
+        /* Touch optimizations */
+        .desktop-icon, .window-chip, .start-button, .win-controls span, .app-window .window-header {
+            touch-action: manipulation;
         }
 
-        /* Рабочий стол */
+        /* Loading Screen */
+        .boot-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #0a1a2a;
+            z-index: 20000;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            transition: opacity 0.5s;
+        }
+
+        .boot-logo {
+            font-size: 80px;
+            margin-bottom: 30px;
+            animation: pulse 1.5s infinite;
+        }
+
+        .boot-bar {
+            width: 300px;
+            height: 20px;
+            background: #2a4a6a;
+            border-radius: 30px;
+            overflow: hidden;
+            margin: 20px;
+        }
+
+        .boot-progress {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #4a90e2, #9013fe);
+            animation: load 2.5s ease-out forwards;
+        }
+
+        .boot-text {
+            font-size: 18px;
+            opacity: 0.8;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        @keyframes load {
+            0% { width: 0%; }
+            100% { width: 100%; }
+        }
+
+        /* Desktop */
         .desktop {
             position: absolute;
-            top: 20px;
+            top: 80px;
             left: 20px;
             right: 20px;
             bottom: 80px;
@@ -55,12 +144,12 @@
             border-radius: 16px;
             color: white;
             text-shadow: 0 3px 8px black;
-            cursor: grab;
             transition: all 0.2s;
             text-align: center;
             box-shadow: 0 8px 16px rgba(0,0,0,0.4);
             pointer-events: auto;
             animation: appear 0.3s ease-out;
+            cursor: pointer;
         }
 
         .desktop-icon:hover {
@@ -69,13 +158,22 @@
             border-color: #fff3b0;
         }
 
+        .desktop-icon:active {
+            transform: scale(0.95);
+        }
+
         .desktop-icon i {
             font-size: 52px;
             margin-bottom: 8px;
             filter: drop-shadow(2px 4px 5px black);
+            pointer-events: none;
         }
 
-        /* Панель задач */
+        .desktop-icon span {
+            pointer-events: none;
+        }
+
+        /* Taskbar */
         .taskbar {
             position: absolute;
             bottom: 12px;
@@ -106,6 +204,17 @@
             border: 2px solid #b0dcff;
             cursor: pointer;
             font-size: 18px;
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+
+        .start-button:hover {
+            transform: scale(1.02);
+            background: linear-gradient(145deg, #4a90d0, #3a6fa0);
+        }
+
+        .start-button:active {
+            transform: scale(0.98);
         }
 
         .window-list {
@@ -114,6 +223,23 @@
             color: white;
             overflow-x: auto;
             padding: 5px;
+            flex: 1;
+            scrollbar-width: thin;
+            scrollbar-color: #4a9eff #1a4b6e;
+        }
+
+        .window-list::-webkit-scrollbar {
+            height: 6px;
+        }
+
+        .window-list::-webkit-scrollbar-track {
+            background: #1a4b6e;
+            border-radius: 10px;
+        }
+
+        .window-list::-webkit-scrollbar-thumb {
+            background: #4a9eff;
+            border-radius: 10px;
         }
 
         .window-chip {
@@ -127,11 +253,25 @@
             gap: 12px;
             font-size: 15px;
             cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 4px 0 #0f2a3a;
+        }
+
+        .window-chip:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 0 #0f2a3a;
+        }
+
+        .window-chip:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 #0f2a3a;
         }
 
         .window-chip.active-chip {
-            background: #3f8fd2;
+            background: linear-gradient(145deg, #3f8fd2, #2f6fa3);
             border-color: #ffecb3;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 0 #0f2a3a;
         }
 
         .tray-area {
@@ -140,11 +280,14 @@
             padding: 8px 30px;
             border-radius: 40px;
             color: white;
+            border: 2px solid #5d9fd1;
             display: flex;
             gap: 20px;
+            font-size: 16px;
+            white-space: nowrap;
         }
 
-        /* Контейнер окон */
+        /* Windows Container */
         #windowsContainer {
             position: relative;
             width: 100%;
@@ -154,11 +297,11 @@
 
         .app-window {
             position: absolute;
-            width: 760px;
+            width: 800px;
             height: 600px;
-            min-width: 320px;
-            min-height: 260px;
-            background: #e8f0fa;
+            min-width: 300px;
+            min-height: 200px;
+            background: var(--window-bg);
             border-radius: 24px;
             box-shadow: 0 30px 60px black, 0 0 0 3px #15405c;
             display: flex;
@@ -167,6 +310,22 @@
             resize: both;
             overflow: hidden;
             animation: windowAppear 0.3s ease-out;
+            transition: all 0.2s;
+        }
+
+        .app-window.fullscreen {
+            position: fixed !important;
+            top: 0 !important;
+            left: 0 !important;
+            width: 100% !important;
+            height: 100% !important;
+            z-index: 10000 !important;
+            border-radius: 0;
+        }
+
+        @keyframes windowAppear {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
         }
 
         .window-header {
@@ -179,6 +338,7 @@
             font-weight: 700;
             cursor: grab;
             border-bottom: 3px solid #8bc5ff;
+            touch-action: none;
         }
 
         .window-header:active {
@@ -201,6 +361,20 @@
             justify-content: center;
             border: 2px solid #9ad0ff;
             cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .win-controls span:hover {
+            background: #3a7fb8;
+            transform: scale(1.1);
+        }
+
+        .win-controls span:active {
+            transform: scale(0.9);
+        }
+
+        .win-controls .fullscreen-win {
+            background: #2a7f8c;
         }
 
         .window-content {
@@ -210,66 +384,11 @@
             background: #f0f7ff;
         }
 
-        /* Стили для приложений */
-        .store-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-            gap: 20px;
-        }
-
-        .store-item {
-            background: white;
-            border-radius: 32px;
-            padding: 20px;
-            text-align: center;
-            border: 3px solid #b4d4f5;
-            cursor: pointer;
-        }
-
-        .install-btn {
-            background: #3f8bcb;
-            color: white;
-            border: none;
-            padding: 8px 20px;
-            border-radius: 40px;
-            margin-top: 12px;
-            font-weight: bold;
-            cursor: pointer;
-        }
-
-        .usb-manager {
-            display: flex;
-            flex-direction: column;
-            gap: 20px;
-        }
-
-        .usb-header {
-            display: flex;
-            gap: 15px;
-            align-items: center;
-            background: white;
-            padding: 15px 25px;
-            border-radius: 50px;
-            border: 3px solid #b0d0f0;
-        }
-
-        .usb-btn {
-            background: #3f8bcb;
-            color: white;
-            border: none;
-            padding: 12px 30px;
-            border-radius: 40px;
-            font-size: 16px;
-            cursor: pointer;
-            margin-left: auto;
-        }
-
-        .file-list {
+        /* File Explorer */
+        .file-explorer {
             background: white;
             border-radius: 30px;
             padding: 20px;
-            min-height: 200px;
-            border: 3px solid #b0d0f0;
         }
 
         .file-item {
@@ -279,6 +398,7 @@
             padding: 12px 20px;
             border-bottom: 1px solid #e0e0e0;
             cursor: pointer;
+            transition: all 0.2s;
         }
 
         .file-item:hover {
@@ -286,230 +406,473 @@
             border-radius: 30px;
         }
 
-        .snake-grid {
-            display: grid;
-            grid-template-columns: repeat(15, 30px);
-            gap: 2px;
-            background: #1a3a2a;
-            padding: 10px;
-            border-radius: 20px;
+        .file-item:active {
+            background: #d0e8ff;
         }
 
-        .snake-cell {
-            width: 30px;
-            height: 30px;
-            background: #2a4a3a;
-            border-radius: 6px;
-        }
-
-        .snake-cell.snake {
-            background: #8bc34a;
-        }
-
-        .snake-cell.food {
-            background: #ff5722;
-        }
-
-        .tetris-grid {
-            display: grid;
-            grid-template-columns: repeat(10, 30px);
-            gap: 2px;
-            background: #111;
-            padding: 10px;
-            border-radius: 20px;
-        }
-
-        .tetris-cell {
-            width: 30px;
-            height: 30px;
-            background: #222;
-            border-radius: 6px;
-        }
-
-        .tetris-cell.filled {
-            background: #f0c040;
-        }
-
-        .minesweeper-grid {
-            display: grid;
-            grid-template-columns: repeat(8, 40px);
-            gap: 4px;
-            justify-content: center;
-        }
-
-        .mine-cell {
-            width: 40px;
-            height: 40px;
-            background: #aaa;
-            border-radius: 8px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: bold;
-            cursor: pointer;
-        }
-
-        .mine-cell.open {
-            background: #ddd;
-        }
-
-        .calc-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 8px;
-            max-width: 300px;
-        }
-
-        .calc-btn {
-            background: #eef3fa;
-            border: 2px solid #a0bbd4;
-            width: 65px;
-            height: 65px;
-            border-radius: 20px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 24px;
-            font-weight: 600;
-            cursor: pointer;
+        /* Calculator */
+        .calculator {
+            background: #2a3f5a;
+            border-radius: 30px;
+            padding: 20px;
+            max-width: 400px;
         }
 
         .calc-display {
-            background: #dbe6f0;
-            padding: 18px;
-            border-radius: 22px;
-            text-align: right;
-            font-size: 36px;
-            margin-bottom: 18px;
-        }
-
-        .paint-canvas {
-            background: white;
-            border-radius: 30px;
-            border: 4px solid #b0d0f0;
-            width: 100%;
-            height: 300px;
-        }
-
-        .calendar {
-            display: grid;
-            grid-template-columns: repeat(7, 1fr);
-            gap: 5px;
-            background: white;
+            background: #1a2a3a;
+            color: #0ff;
             padding: 20px;
+            border-radius: 20px;
+            text-align: right;
+            font-size: 48px;
+            font-family: monospace;
+            margin-bottom: 20px;
+            border: 2px solid #4a9eff;
+            overflow-x: auto;
+            white-space: nowrap;
+        }
+
+        .calc-buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+
+        .calc-btn {
+            background: #3a5a7a;
+            color: white;
+            border: none;
+            padding: 20px;
+            border-radius: 20px;
+            font-size: 24px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .calc-btn:hover {
+            background: #4a6a9a;
+            transform: scale(1.02);
+        }
+
+        .calc-btn:active {
+            transform: scale(0.98);
+        }
+
+        .calc-btn.operator {
+            background: #ff9f4a;
+        }
+
+        /* Clock */
+        .clock-app {
+            background: #2a3f5a;
+            color: white;
             border-radius: 30px;
-        }
-
-        .calendar-day {
-            padding: 10px;
+            padding: 30px;
             text-align: center;
-            background: #e0f0ff;
-            border-radius: 15px;
         }
 
+        .digital-clock {
+            font-size: 64px;
+            font-family: monospace;
+            background: #1a2a3a;
+            padding: 30px;
+            border-radius: 30px;
+            border: 3px solid #4a9eff;
+            margin: 20px 0;
+        }
+
+        /* Notes */
         .notes-area {
             width: 100%;
-            height: 300px;
+            height: 400px;
             border-radius: 30px;
             padding: 20px;
-            font-size: 16px;
-            border: 4px solid #b0d0f0;
+            font-size: 18px;
+            border: 4px solid #4a9eff;
+            font-family: monospace;
+            resize: none;
+            background: white;
         }
 
-        .game-btn {
+        /* Settings */
+        .settings-panel {
+            background: white;
+            border-radius: 30px;
+            padding: 30px;
+        }
+
+        .settings-option {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        .settings-btn {
             background: #3f8bcb;
             color: white;
             border: none;
+            padding: 10px 30px;
+            border-radius: 40px;
+            cursor: pointer;
+        }
+
+        /* Trash */
+        .trash-app {
+            background: white;
+            border-radius: 30px;
+            padding: 30px;
+            text-align: center;
+            min-height: 300px;
+        }
+
+        .trash-icon {
+            font-size: 80px;
+            color: #6c757d;
+            margin-bottom: 20px;
+        }
+
+        /* Store */
+        .store-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 20px;
+            padding: 20px;
+        }
+
+        .store-item {
+            background: white;
+            border-radius: 30px;
+            padding: 20px;
+            text-align: center;
+            border: 3px solid #b4d4f5;
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+
+        .store-item:hover {
+            transform: scale(1.02);
+            border-color: #ffaa00;
+        }
+
+        .store-item i {
+            font-size: 48px;
+            color: #3a80c0;
+            margin-bottom: 10px;
+        }
+
+        .store-item span {
+            display: block;
+            font-weight: bold;
+            color: #123f60;
+        }
+
+        /* Context Menu */
+        .context-menu {
+            position: fixed;
+            background: rgba(30, 40, 60, 0.95);
+            backdrop-filter: blur(10px);
+            border: 2px solid #6ab0ff;
+            border-radius: 20px;
+            padding: 10px 0;
+            min-width: 200px;
+            z-index: 100000;
+            box-shadow: 0 20px 40px black;
+            display: none;
+            color: white;
+        }
+
+        .context-menu-item {
+            padding: 12px 20px;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .context-menu-item:hover {
+            background: #3a80c0;
+        }
+
+        .context-menu-item.delete:hover {
+            background: #c0392b;
+        }
+
+        /* Confirm Dialog */
+        .confirm-dialog {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(20, 30, 50, 0.95);
+            backdrop-filter: blur(20px);
+            border: 3px solid #ffaa00;
+            border-radius: 40px;
+            padding: 40px;
+            z-index: 200000;
+            color: white;
+            text-align: center;
+            min-width: 320px;
+            max-width: 90%;
+            box-shadow: 0 30px 60px black;
+            display: none;
+        }
+
+        .confirm-dialog h3 {
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+
+        .confirm-dialog p {
+            font-size: 16px;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        .confirm-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .confirm-btn {
             padding: 12px 30px;
             border-radius: 40px;
-            margin: 5px;
+            border: none;
+            font-size: 16px;
+            font-weight: bold;
             cursor: pointer;
+            transition: all 0.2s;
+            min-width: 120px;
+        }
+
+        .confirm-yes {
+            background: #c0392b;
+            color: white;
+        }
+
+        .confirm-yes:hover {
+            background: #e74c3c;
+        }
+
+        .confirm-no {
+            background: #3a80c0;
+            color: white;
+        }
+
+        .confirm-no:hover {
+            background: #5fa3e0;
         }
 
         @keyframes appear {
             from { transform: scale(0); opacity: 0; }
             to { transform: scale(1); opacity: 1; }
         }
-
-        @keyframes windowAppear {
-            from { transform: scale(0.8); opacity: 0; }
-            to { transform: scale(1); opacity: 1; }
-        }
     </style>
 </head>
 <body>
-    <div class="desktop" id="desktop"></div>
+    <!-- Boot Screen -->
+    <div class="boot-screen" id="bootScreen">
+        <div class="boot-logo">🚀</div>
+        <div class="boot-bar">
+            <div class="boot-progress"></div>
+        </div>
+        <div class="boot-text">NexusOS Loading...</div>
+    </div>
 
-    <div class="taskbar">
-        <div class="start-button" id="startBtn"><i class="fas fa-rocket"></i> NexusOS Ultimate</div>
-        <div class="window-list" id="windowList"></div>
-        <div class="tray-area">
-            <i class="fas fa-usb" id="usbIndicator"></i>
-            <i class="fas fa-wifi"></i>
-            <i class="fas fa-volume-up"></i>
-            <span id="taskbarClock">14:52</span>
+    <!-- Context Menu -->
+    <div class="context-menu" id="contextMenu">
+        <div class="context-menu-item delete" id="deleteApp">
+            <i class="fas fa-trash"></i> Delete App
+        </div>
+        <div class="context-menu-item" id="cancelMenu">
+            <i class="fas fa-times"></i> Cancel
         </div>
     </div>
 
+    <!-- Confirm Dialog -->
+    <div class="confirm-dialog" id="confirmDialog">
+        <h3><i class="fas fa-exclamation-triangle" style="color: #ffaa00;"></i> Confirm</h3>
+        <p id="confirmMessage">Are you sure you want to delete this app?</p>
+        <div class="confirm-buttons">
+            <button class="confirm-btn confirm-yes" id="confirmYes">Yes, Delete</button>
+            <button class="confirm-btn confirm-no" id="confirmNo">Cancel</button>
+        </div>
+    </div>
+
+    <!-- Desktop -->
+    <div class="desktop" id="desktop"></div>
+
+    <!-- Taskbar -->
+    <div class="taskbar">
+        <div class="start-button" id="startBtn">
+            <i class="fas fa-rocket"></i> NexusOS
+        </div>
+        <div class="window-list" id="windowList"></div>
+        <div class="tray-area">
+            <i class="fas fa-wifi"></i>
+            <i class="fas fa-volume-up"></i>
+            <span id="taskbarClock">10:30</span>
+        </div>
+    </div>
+
+    <!-- Windows Container -->
     <div id="windowsContainer"></div>
 
     <script>
         (function() {
-            // === 15+ ПРИЛОЖЕНИЙ ===
+            // === Boot Screen ===
+            setTimeout(() => {
+                document.getElementById('bootScreen').style.opacity = '0';
+                setTimeout(() => {
+                    document.getElementById('bootScreen').style.display = 'none';
+                }, 500);
+            }, 2500);
+
+            // === Confirm Dialog ===
+            const confirmDialog = document.getElementById('confirmDialog');
+            const confirmMessage = document.getElementById('confirmMessage');
+            const confirmYes = document.getElementById('confirmYes');
+            const confirmNo = document.getElementById('confirmNo');
+            let pendingAction = null;
+
+            function showConfirm(message, onConfirm) {
+                confirmMessage.innerText = message;
+                confirmDialog.style.display = 'block';
+                pendingAction = onConfirm;
+            }
+
+            confirmYes.addEventListener('click', () => {
+                if (pendingAction) {
+                    pendingAction();
+                    pendingAction = null;
+                }
+                confirmDialog.style.display = 'none';
+            });
+
+            confirmNo.addEventListener('click', () => {
+                pendingAction = null;
+                confirmDialog.style.display = 'none';
+            });
+
+            // === Context Menu ===
+            const contextMenu = document.getElementById('contextMenu');
+            const deleteBtn = document.getElementById('deleteApp');
+            const cancelBtn = document.getElementById('cancelMenu');
+            let currentIconForDeletion = null;
+
+            function hideContextMenu() {
+                contextMenu.style.display = 'none';
+                currentIconForDeletion = null;
+            }
+
+            cancelBtn.addEventListener('click', hideContextMenu);
+
+            deleteBtn.addEventListener('click', () => {
+                if (currentIconForDeletion) {
+                    const appId = currentIconForDeletion.dataset.appid;
+                    
+                    if (appId === 'store') {
+                        alert('Store cannot be deleted!');
+                        hideContextMenu();
+                        return;
+                    }
+                    
+                    const appName = appsCatalog.find(a => a.id === appId)?.name || 'app';
+                    
+                    showConfirm(`Delete "${appName}" from desktop?`, () => {
+                        const index = installedApps.indexOf(appId);
+                        if (index !== -1) {
+                            installedApps.splice(index, 1);
+                        }
+                        
+                        currentIconForDeletion.remove();
+                        
+                        windows = windows.filter(w => {
+                            if (w.appId === appId) {
+                                w.element.remove();
+                                return false;
+                            }
+                            return true;
+                        });
+                        updateWindowList();
+                        
+                        hideContextMenu();
+                    });
+                }
+            });
+
+            document.addEventListener('click', (e) => {
+                if (!contextMenu.contains(e.target) && !confirmDialog.contains(e.target)) {
+                    hideContextMenu();
+                }
+            });
+
+            // === Apps Catalog ===
             const appsCatalog = [
-                // Магазин (системное)
-                { id: 'store', name: 'Магазин', icon: 'fa-store', 
-                  content: `<h2>📦 Nexus Store</h2><div class="store-grid" id="storeGrid"></div>` },
+                { id: 'store', name: 'Store', icon: 'fa-store', category: 'system', preinstalled: true,
+                  content: `<h2 style="margin-bottom:20px;">📦 Nexus Store</h2><div class="store-grid" id="storeGrid"></div>` },
                 
-                // Офисные приложения
-                { id: 'notes', name: 'Блокнот', icon: 'fa-pen',
-                  content: `<h3>📝 Блокнот</h3><textarea class="notes-area" id="notesText" placeholder="Введите текст..."></textarea>` },
-                { id: 'spreadsheet', name: 'Таблицы', icon: 'fa-table',
-                  content: `<h3>📊 Таблицы</h3><div style="background:white; border-radius:30px; padding:20px;"><table border="1" style="width:100%;"><tr><td>A1</td><td>B1</td></tr><tr><td>A2</td><td>B2</td></tr></table></div>` },
-                { id: 'presentation', name: 'Презентации', icon: 'fa-images',
-                  content: `<h3>📽️ Презентации</h3><div style="background:white; border-radius:30px; padding:40px; text-align:center;"><i class="fas fa-play-circle" style="font-size:80px;"></i><p>Слайд 1</p></div>` },
+                { id: 'files', name: 'Files', icon: 'fa-folder', category: 'system', preinstalled: true,
+                  content: `<div class="file-explorer"><h2>📁 Files</h2>
+                    <div class="file-item"><i class="fas fa-folder"></i> Documents</div>
+                    <div class="file-item"><i class="fas fa-folder"></i> Downloads</div>
+                    <div class="file-item"><i class="fas fa-folder"></i> Music</div>
+                    <div class="file-item"><i class="fas fa-file"></i> report.docx</div>
+                    <div class="file-item"><i class="fas fa-image"></i> photo.jpg</div>
+                  </div>` },
                 
-                // Графика
-                { id: 'paint', name: 'Рисовалка', icon: 'fa-paint-brush',
-                  content: `<h3>🎨 Рисовалка</h3><canvas class="paint-canvas" id="paintCanvas" width="600" height="300"></canvas><div><button class="game-btn" id="clearCanvas">Очистить</button></div>` },
-                { id: 'gallery', name: 'Галерея', icon: 'fa-image',
-                  content: `<h3>🖼️ Галерея</h3><div style="display:grid; grid-template-columns:repeat(3,1fr); gap:10px;"><i class="fas fa-image" style="font-size:80px;"></i><i class="fas fa-camera" style="font-size:80px;"></i><i class="fas fa-film" style="font-size:80px;"></i></div>` },
+                { id: 'calculator', name: 'Calc', icon: 'fa-calculator', category: 'office', preinstalled: true,
+                  content: `<div class="calculator">
+                    <div class="calc-display" id="calcDisplay">0</div>
+                    <div class="calc-buttons" id="calcButtons">
+                        ${[7,8,9,'/',4,5,6,'*',1,2,3,'-','C',0,'=','+'].map(v => 
+                            `<button class="calc-btn ${'+-*/='.includes(v) ? 'operator' : ''}" data-val="${v}">${v}</button>`
+                        ).join('')}
+                    </div>
+                  </div>` },
                 
-                // Игры
-                { id: 'snake', name: 'Змейка', icon: 'fa-robot',
-                  content: `<div><h2>🐍 Змейка</h2><div class="snake-grid" id="snakeGrid"></div><div><button class="game-btn" id="newSnake">Новая игра</button> Счет: <span id="snakeScore">0</span></div></div>` },
-                { id: 'tetris', name: 'Тетрис', icon: 'fa-cubes',
-                  content: `<div><h2>🧩 Тетрис</h2><div class="tetris-grid" id="tetrisGrid"></div><div><button class="game-btn" id="newTetris">Новая игра</button></div></div>` },
-                { id: 'minesweeper', name: 'Сапёр', icon: 'fa-bomb',
-                  content: `<div><h2>💣 Сапёр</h2><div class="minesweeper-grid" id="minesweeperGrid"></div><button class="game-btn" id="newMinesweeper">Новая игра</button></div>` },
-                { id: 'snake', name: 'Змейка', icon: 'fa-robot',
-                  content: `<div><h2>🐍 Змейка</h2><div class="snake-grid" id="snakeGrid"></div><div><button class="game-btn" id="newSnake">Новая игра</button> Счет: <span id="snakeScore">0</span></div></div>` },
-                { id: 'solitaire', name: 'Пасьянс', icon: 'fa-club',
-                  content: `<div><h2>🃏 Пасьянс</h2><div style="font-size:60px;">🃏 🃏 🃏</div><button class="game-btn">Сдать</button></div>` },
+                { id: 'clock', name: 'Clock', icon: 'fa-clock', category: 'system', preinstalled: true,
+                  content: `<div class="clock-app">
+                    <h2>🕐 Clock</h2>
+                    <div class="digital-clock" id="digitalClock">00:00:00</div>
+                  </div>` },
                 
-                // Утилиты
-                { id: 'calc', name: 'Калькулятор', icon: 'fa-calculator',
-                  content: `<h3>🧮 Калькулятор</h3><div class="calc-display" id="calcDisplay">0</div><div class="calc-grid" id="calcButtons">${[7,8,9,'/',4,5,6,'*',1,2,3,'-','C',0,'=','+'].map(v => `<div class="calc-btn" data-val="${v}">${v}</div>`).join('')}</div>` },
-                { id: 'calendar', name: 'Календарь', icon: 'fa-calendar',
-                  content: `<h3>📅 Календарь</h3><div class="calendar">${Array.from({length:31},(_,i)=>`<div class="calendar-day">${i+1}</div>`).join('')}</div>` },
-                { id: 'weather', name: 'Погода', icon: 'fa-cloud-sun',
-                  content: `<h3>☀️ Погода</h3><div style="background:white; border-radius:30px; padding:30px; text-align:center;"><i class="fas fa-sun" style="font-size:80px; color:orange;"></i><h1>+22°C</h1><p>Солнечно, влажность 45%</p></div>` },
-                { id: 'files', name: 'Файлы', icon: 'fa-folder',
-                  content: `<h3>📁 Файлы</h3><div class="file-list"><div class="file-item"><i class="fas fa-folder"></i> Документы</div><div class="file-item"><i class="fas fa-folder"></i> Загрузки</div><div class="file-item"><i class="fas fa-file"></i> отчет.docx</div></div>` },
-                { id: 'usb', name: 'Флешка', icon: 'fa-usb',
-                  content: `<div class="usb-manager"><div class="usb-header"><i class="fas fa-usb usb-icon"></i><h3>USB устройства</h3><button class="usb-btn" id="mountUSB">Сканировать</button></div><div class="file-list" id="usbFileList">Нажмите "Сканировать" для чтения флешки</div></div>` },
-                { id: 'terminal', name: 'Терминал', icon: 'fa-terminal',
-                  content: `<h3>💻 Терминал</h3><div style="background:black; color:lime; padding:30px; border-radius:30px; font-family:monospace;">C:\> nexusos<br>Добро пожаловать!<br>C:\> _</div>` },
+                { id: 'notes', name: 'Notes', icon: 'fa-pen', category: 'office', preinstalled: true,
+                  content: `<h2>📝 Notes</h2><textarea class="notes-area" id="notesText" placeholder="Write something..."></textarea>` },
                 
-                // Системные
-                { id: 'settings', name: 'Настройки', icon: 'fa-sliders',
-                  content: `<h3>⚙️ Настройки</h3><div style="background:white; border-radius:30px; padding:30px;"><p>Тема: Синяя</p><p>Обои: Космос</p><p>Звук: Вкл</p></div>` },
-                { id: 'trash', name: 'Корзина', icon: 'fa-trash',
-                  content: `<h3>🗑️ Корзина</h3><div class="file-list"><div class="file-item"><i class="fas fa-file"></i> старый файл.txt</div><div class="file-item"><i class="fas fa-image"></i> фото.jpg</div></div>` }
+                { id: 'trash', name: 'Trash', icon: 'fa-trash', category: 'system', preinstalled: true,
+                  content: `<div class="trash-app">
+                    <i class="fas fa-trash trash-icon"></i>
+                    <h2>Trash is empty</h2>
+                  </div>` },
+                
+                { id: 'settings', name: 'Settings', icon: 'fa-sliders', category: 'system', preinstalled: true,
+                  content: `<div class="settings-panel">
+                    <h2>⚙️ Settings</h2>
+                    <div class="settings-option"><span>Theme</span> <button class="settings-btn">Light</button></div>
+                    <div class="settings-option"><span>Sound</span> <button class="settings-btn">On</button></div>
+                    <div class="settings-option"><span>Brightness</span> <button class="settings-btn">80%</button></div>
+                  </div>` },
+                
+                // Store Apps
+                { id: 'browser', name: 'Browser', icon: 'fa-globe', category: 'internet', preinstalled: false,
+                  content: `<div style="text-align:center;"><h2>🌐 Web Browser</h2><p>Demo browser</p><iframe src="about:blank" style="width:100%; height:400px; border:3px solid #4a9eff; border-radius:30px;"></iframe></div>` },
+                
+                { id: 'weather', name: 'Weather', icon: 'fa-cloud-sun', category: 'internet', preinstalled: false,
+                  content: `<div style="background:#2a3f5a; color:white; border-radius:30px; padding:30px;"><h2>☀️ Weather</h2><p>New York: +18°C</p><p>London: +12°C</p><p>Tokyo: +22°C</p></div>` },
+                
+                { id: 'music', name: 'Music', icon: 'fa-music', category: 'media', preinstalled: false,
+                  content: `<div style="background:#2a3f5a; color:white; border-radius:30px; padding:30px;"><h2>🎵 Music Player</h2><p>Now Playing: Lofi Hip Hop</p><div style="display:flex; gap:20px; justify-content:center; margin-top:20px;"><i class="fas fa-backward"></i><i class="fas fa-play"></i><i class="fas fa-forward"></i></div></div>` },
+                
+                { id: 'gallery', name: 'Gallery', icon: 'fa-image', category: 'media', preinstalled: false,
+                  content: `<div style="display:grid; grid-template-columns:repeat(3,1fr); gap:10px;"><i class="fas fa-image" style="font-size:64px;"></i><i class="fas fa-camera" style="font-size:64px;"></i><i class="fas fa-film" style="font-size:64px;"></i></div>` }
             ];
 
-            // Устанавливаем все приложения сразу
-            let installedApps = appsCatalog.map(app => app.id);
+            let installedApps = appsCatalog.filter(app => app.preinstalled).map(app => app.id);
             let windows = [];
             let activeWindowId = null;
             let windowCounter = 0;
@@ -519,57 +882,53 @@
             const windowListDiv = document.getElementById('windowList');
             const body = document.body;
 
-            // Создание иконки
+            // === Desktop Icons ===
             function createDesktopIcon(app) {
                 if (document.querySelector(`.desktop-icon[data-appid="${app.id}"]`)) return;
-
+                
                 const icon = document.createElement('div');
                 icon.className = 'desktop-icon';
                 icon.dataset.appid = app.id;
                 icon.innerHTML = `<i class="fas ${app.icon}"></i><span>${app.name}</span>`;
-
-                let isDragging = false;
-                let startX, startY, originalLeft, originalTop;
-
-                icon.addEventListener('mousedown', (e) => {
-                    isDragging = true;
-                    startX = e.clientX;
-                    startY = e.clientY;
-                    const rect = icon.getBoundingClientRect();
-                    originalLeft = rect.left;
-                    originalTop = rect.top;
-                    icon.style.position = 'absolute';
-                    icon.style.left = originalLeft + 'px';
-                    icon.style.top = originalTop + 'px';
-                    icon.style.zIndex = '1000';
-                    body.classList.add('dragging');
+                
+                // Right click for delete
+                icon.addEventListener('contextmenu', (e) => {
+                    e.preventDefault();
+                    currentIconForDeletion = icon;
+                    contextMenu.style.display = 'block';
+                    contextMenu.style.left = e.clientX + 'px';
+                    contextMenu.style.top = e.clientY + 'px';
                 });
 
-                document.addEventListener('mousemove', (e) => {
-                    if (!isDragging) return;
-                    icon.style.left = (originalLeft + (e.clientX - startX)) + 'px';
-                    icon.style.top = (originalTop + (e.clientY - startY)) + 'px';
-                });
-
-                document.addEventListener('mouseup', () => {
-                    isDragging = false;
-                    body.classList.remove('dragging');
-                    icon.style.position = '';
-                    icon.style.left = '';
-                    icon.style.top = '';
-                    icon.style.zIndex = '';
-                });
-
+                // Double click to open
                 icon.addEventListener('dblclick', () => openAppWindow(app.id));
+                
+                // Touch support for mobile
+                icon.addEventListener('touchstart', (e) => {
+                    e.preventDefault();
+                    let timer = setTimeout(() => {
+                        currentIconForDeletion = icon;
+                        contextMenu.style.display = 'block';
+                        contextMenu.style.left = e.touches[0].clientX + 'px';
+                        contextMenu.style.top = e.touches[0].clientY + 'px';
+                    }, 500);
+                    
+                    icon.addEventListener('touchend', () => clearTimeout(timer), { once: true });
+                });
+
                 desktop.appendChild(icon);
             }
 
             function refreshDesktopIcons() {
                 desktop.innerHTML = '';
-                appsCatalog.forEach(app => createDesktopIcon(app));
+                appsCatalog.forEach(app => {
+                    if (installedApps.includes(app.id)) {
+                        createDesktopIcon(app);
+                    }
+                });
             }
 
-            // Открытие окна
+            // === Window Management ===
             function openAppWindow(appId) {
                 const app = appsCatalog.find(a => a.id === appId);
                 if (!app) return;
@@ -582,8 +941,8 @@
                 
                 win.style.left = (100 + (windowCounter * 30) % 400) + 'px';
                 win.style.top = (80 + (windowCounter * 20) % 300) + 'px';
-                win.style.width = '720px';
-                win.style.height = '560px';
+                win.style.width = '700px';
+                win.style.height = '550px';
                 win.style.zIndex = 200 + windows.length;
 
                 const header = document.createElement('div');
@@ -591,6 +950,7 @@
                 header.innerHTML = `<i class="fas ${app.icon}"></i> ${app.name} 
                     <div class="win-controls">
                         <span class="min-win"><i class="fas fa-minus"></i></span>
+                        <span class="fullscreen-win"><i class="fas fa-expand"></i></span>
                         <span class="close-win"><i class="fas fa-times"></i></span>
                     </div>`;
 
@@ -606,7 +966,7 @@
                 windowCounter++;
                 updateWindowList();
 
-                // Перетаскивание окна
+                // Window dragging
                 let drag = false, offX, offY;
                 
                 header.addEventListener('mousedown', (e) => {
@@ -615,7 +975,15 @@
                     offX = e.clientX - win.offsetLeft;
                     offY = e.clientY - win.offsetTop;
                     bringToFront(winId);
-                    body.classList.add('dragging');
+                });
+
+                header.addEventListener('touchstart', (e) => {
+                    if (e.target.closest('.win-controls')) return;
+                    e.preventDefault();
+                    drag = true;
+                    offX = e.touches[0].clientX - win.offsetLeft;
+                    offY = e.touches[0].clientY - win.offsetTop;
+                    bringToFront(winId);
                 });
 
                 document.addEventListener('mousemove', (e) => {
@@ -624,33 +992,46 @@
                     win.style.top = (e.clientY - offY) + 'px';
                 });
 
-                document.addEventListener('mouseup', () => {
-                    drag = false;
-                    body.classList.remove('dragging');
+                document.addEventListener('touchmove', (e) => {
+                    if (!drag) return;
+                    e.preventDefault();
+                    win.style.left = (e.touches[0].clientX - offX) + 'px';
+                    win.style.top = (e.touches[0].clientY - offY) + 'px';
                 });
 
+                document.addEventListener('mouseup', () => drag = false);
+                document.addEventListener('touchend', () => drag = false);
+
+                // Window controls
                 header.querySelector('.close-win').addEventListener('click', () => closeWindow(winId));
                 header.querySelector('.min-win').addEventListener('click', () => {
                     win.style.display = 'none';
                     updateWindowList();
                 });
 
-                win.addEventListener('mousedown', () => bringToFront(winId));
+                const fullscreenBtn = header.querySelector('.fullscreen-win');
+                fullscreenBtn.addEventListener('click', () => {
+                    win.classList.toggle('fullscreen');
+                    fullscreenBtn.innerHTML = win.classList.contains('fullscreen') ? '<i class="fas fa-compress"></i>' : '<i class="fas fa-expand"></i>';
+                });
 
-                // Инициализация конкретных приложений
+                win.addEventListener('mousedown', () => bringToFront(winId));
+                win.addEventListener('touchstart', () => bringToFront(winId));
+
+                // App-specific initialization
                 if (appId === 'store') renderStoreInside(content);
-                if (appId === 'usb') initUSB(content);
-                if (appId === 'snake') initSnake(content);
-                if (appId === 'calc') initCalc(content);
+                if (appId === 'calculator') initCalculator(content);
+                if (appId === 'clock') initClock(content);
                 if (appId === 'notes') initNotes(content);
-                if (appId === 'paint') initPaint(content);
 
                 bringToFront(winId);
             }
 
             function bringToFront(id) {
                 activeWindowId = id;
-                windows.forEach(w => w.element.style.zIndex = (w.id === id) ? 300 : 150);
+                windows.forEach(w => {
+                    w.element.style.zIndex = (w.id === id) ? 300 : 150;
+                });
                 updateWindowList();
             }
 
@@ -671,178 +1052,148 @@
                     chip.className = 'window-chip' + (w.id === activeWindowId ? ' active-chip' : '');
                     chip.innerHTML = `<i class="fas ${app.icon}"></i> ${app.name}`;
                     chip.addEventListener('click', () => {
-                        if (w.element.style.display === 'none') w.element.style.display = 'flex';
+                        if (w.element.style.display === 'none') {
+                            w.element.style.display = 'flex';
+                        }
                         bringToFront(w.id);
                     });
                     windowListDiv.appendChild(chip);
                 });
             }
 
-            // Магазин
+            // === Store ===
             function renderStoreInside(container) {
                 const grid = container.querySelector('#storeGrid');
                 if (!grid) return;
-                
-                appsCatalog.forEach(app => {
-                    if (app.id === 'store') return;
-                    const card = document.createElement('div');
-                    card.className = 'store-item';
-                    card.innerHTML = `<i class="fas ${app.icon}"></i> <strong>${app.name}</strong><br><span style="color:green;">✓ Установлено</span>`;
-                    grid.appendChild(card);
-                });
-            }
 
-            // USB
-            async function initUSB(container) {
-                const fileList = container.querySelector('#usbFileList');
-                const mountBtn = container.querySelector('#mountUSB');
-                
-                mountBtn.addEventListener('click', async () => {
-                    try {
-                        const dirHandle = await window.showDirectoryPicker();
-                        fileList.innerHTML = '<h3>Содержимое:</h3>';
-                        for await (const entry of dirHandle.values()) {
-                            const item = document.createElement('div');
-                            item.className = 'file-item';
-                            item.innerHTML = `<i class="fas ${entry.kind === 'directory' ? 'fa-folder' : 'fa-file'}"></i> ${entry.name}`;
-                            fileList.appendChild(item);
-                        }
-                    } catch (err) {
-                        fileList.innerHTML = '<p>Не удалось прочитать флешку</p>';
-                    }
-                });
-            }
-
-            // Змейка
-            function initSnake(container) {
-                const grid = container.querySelector('#snakeGrid');
-                const scoreSpan = container.querySelector('#snakeScore');
-                if (!grid) return;
-
-                const width = 15, height = 15;
-                let snake = [{x: 7, y: 7}], direction = 'right', food = {x: 10, y: 10}, gameOver = false, score = 0;
-                let gameInterval = setInterval(moveSnake, 200);
-
-                function generateFood() {
-                    do {
-                        food = { x: Math.floor(Math.random() * width), y: Math.floor(Math.random() * height) };
-                    } while (snake.some(s => s.x === food.x && s.y === food.y));
-                }
-
-                function drawSnake() {
-                    grid.innerHTML = '';
-                    for (let y = 0; y < height; y++) {
-                        for (let x = 0; x < width; x++) {
-                            const cell = document.createElement('div');
-                            cell.className = 'snake-cell';
-                            if (snake.some(s => s.x === x && s.y === y)) cell.classList.add('snake');
-                            if (food.x === x && food.y === y) cell.classList.add('food');
-                            grid.appendChild(cell);
-                        }
-                    }
-                    if (scoreSpan) scoreSpan.innerText = score;
-                }
-
-                function moveSnake() {
-                    if (gameOver) return;
-                    const head = {...snake[0]};
-                    if (direction === 'right') head.x++;
-                    else if (direction === 'left') head.x--;
-                    else if (direction === 'up') head.y--;
-                    else if (direction === 'down') head.y++;
-
-                    if (head.x < 0 || head.x >= width || head.y < 0 || head.y >= height || snake.some(s => s.x === head.x && s.y === head.y)) {
-                        gameOver = true;
-                        clearInterval(gameInterval);
-                        return;
-                    }
-
-                    snake.unshift(head);
-                    if (head.x === food.x && head.y === food.y) { score += 10; generateFood(); }
-                    else snake.pop();
-                    drawSnake();
-                }
-
-                generateFood(); drawSnake();
-
-                const keyHandler = (e) => {
-                    if (e.key.startsWith('Arrow')) e.preventDefault();
-                    if (e.key === 'ArrowUp' && direction !== 'down') direction = 'up';
-                    if (e.key === 'ArrowDown' && direction !== 'up') direction = 'down';
-                    if (e.key === 'ArrowLeft' && direction !== 'right') direction = 'left';
-                    if (e.key === 'ArrowRight' && direction !== 'left') direction = 'right';
+                const categories = {
+                    internet: '🌐 Internet',
+                    media: '🎵 Media'
                 };
-                document.addEventListener('keydown', keyHandler);
 
-                container.querySelector('#newSnake')?.addEventListener('click', () => {
-                    snake = [{x: 7, y: 7}]; direction = 'right'; score = 0; gameOver = false; generateFood(); drawSnake();
-                    clearInterval(gameInterval); gameInterval = setInterval(moveSnake, 200);
-                });
-            }
+                Object.keys(categories).forEach(cat => {
+                    const catApps = appsCatalog.filter(app => app.category === cat && !installedApps.includes(app.id));
+                    if (catApps.length === 0) return;
+                    
+                    const catTitle = document.createElement('h3');
+                    catTitle.style.margin = '20px 0 10px 0';
+                    catTitle.innerText = categories[cat];
+                    grid.appendChild(catTitle);
 
-            // Калькулятор
-            function initCalc(container) {
-                const display = container.querySelector('#calcDisplay');
-                if (!display) return;
-                let cur = '0';
-                container.querySelectorAll('.calc-btn').forEach(btn => {
-                    btn.addEventListener('click', (e) => {
-                        const val = e.target.dataset.val;
-                        if (val === 'C') cur = '0';
-                        else if (val === '=') { try { cur = eval(cur).toString(); } catch { cur = 'Ошибка'; } }
-                        else { if (cur === '0' && !'+-*/'.includes(val)) cur = val; else cur += val; }
-                        display.innerText = cur;
+                    catApps.forEach(app => {
+                        const card = document.createElement('div');
+                        card.className = 'store-item';
+                        card.innerHTML = `<i class="fas ${app.icon}"></i><span>${app.name}</span>`;
+                        
+                        const btn = document.createElement('button');
+                        btn.style.marginTop = '10px';
+                        btn.style.padding = '5px 15px';
+                        btn.style.borderRadius = '30px';
+                        btn.style.border = 'none';
+                        btn.style.background = '#3f8bcb';
+                        btn.style.color = 'white';
+                        btn.style.cursor = 'pointer';
+                        btn.innerText = 'Install';
+                        
+                        btn.addEventListener('click', (e) => {
+                            e.stopPropagation();
+                            installedApps.push(app.id);
+                            createDesktopIcon(app);
+                            btn.innerText = 'Installed';
+                            btn.disabled = true;
+                            btn.style.background = '#6c757d';
+                        });
+                        
+                        card.appendChild(btn);
+                        grid.appendChild(card);
                     });
                 });
             }
 
-            // Блокнот с сохранением
+            // === Calculator ===
+            function initCalculator(container) {
+                const display = container.querySelector('#calcDisplay');
+                if (!display) return;
+                
+                let current = '0';
+                const updateDisplay = () => { display.innerText = current; };
+                
+                container.querySelectorAll('.calc-btn').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        const val = e.target.dataset.val;
+                        if (val === 'C') {
+                            current = '0';
+                        } else if (val === '=') {
+                            try {
+                                current = eval(current).toString();
+                            } catch {
+                                current = 'Error';
+                            }
+                        } else {
+                            if (current === '0' && !'+-*/'.includes(val)) {
+                                current = val;
+                            } else {
+                                current += val;
+                            }
+                        }
+                        updateDisplay();
+                    });
+                });
+            }
+
+            // === Clock ===
+            function initClock(container) {
+                const digital = container.querySelector('#digitalClock');
+                if (!digital) return;
+                
+                function updateClock() {
+                    const now = new Date();
+                    digital.innerText = now.toLocaleTimeString('en-US', { hour12: false });
+                }
+                
+                setInterval(updateClock, 1000);
+                updateClock();
+            }
+
+            // === Notes ===
             function initNotes(container) {
                 const textarea = container.querySelector('#notesText');
                 if (!textarea) return;
-                textarea.value = localStorage.getItem('notes') || '';
-                textarea.addEventListener('input', () => localStorage.setItem('notes', textarea.value));
-            }
-
-            // Рисовалка
-            function initPaint(container) {
-                const canvas = container.querySelector('#paintCanvas');
-                if (!canvas) return;
-                const ctx = canvas.getContext('2d');
-                ctx.fillStyle = 'white';
-                ctx.fillRect(0, 0, canvas.width, canvas.height);
                 
-                let drawing = false;
-                canvas.addEventListener('mousedown', () => drawing = true);
-                canvas.addEventListener('mouseup', () => drawing = false);
-                canvas.addEventListener('mousemove', (e) => {
-                    if (!drawing) return;
-                    const rect = canvas.getBoundingClientRect();
-                    const x = (e.clientX - rect.left) * (canvas.width / rect.width);
-                    const y = (e.clientY - rect.top) * (canvas.height / rect.height);
-                    ctx.fillStyle = 'blue';
-                    ctx.beginPath();
-                    ctx.arc(x, y, 5, 0, Math.PI * 2);
-                    ctx.fill();
-                });
-
-                container.querySelector('#clearCanvas')?.addEventListener('click', () => {
-                    ctx.fillStyle = 'white';
-                    ctx.fillRect(0, 0, canvas.width, canvas.height);
+                textarea.value = localStorage.getItem('notes') || '';
+                textarea.addEventListener('input', () => {
+                    localStorage.setItem('notes', textarea.value);
                 });
             }
 
-            // Запуск
+            // === Start Button ===
             document.getElementById('startBtn').addEventListener('click', () => openAppWindow('store'));
+            document.getElementById('startBtn').addEventListener('touchstart', (e) => {
+                e.preventDefault();
+                openAppWindow('store');
+            });
 
+            // === Initialize Desktop ===
             refreshDesktopIcons();
 
-            // Часы
-            function updateClock() {
-                document.getElementById('taskbarClock').innerText = new Date().toLocaleTimeString('ru-RU', {hour:'2-digit', minute:'2-digit'});
+            // === Taskbar Clock ===
+            function updateTaskbarClock() {
+                const now = new Date();
+                document.getElementById('taskbarClock').innerText = now.toLocaleTimeString('en-US', { 
+                    hour: '2-digit', 
+                    minute: '2-digit',
+                    hour12: false 
+                });
             }
-            setInterval(updateClock, 1000);
-            updateClock();
+            setInterval(updateTaskbarClock, 1000);
+            updateTaskbarClock();
+
+            // === Prevent context menu on desktop ===
+            document.addEventListener('contextmenu', (e) => {
+                if (!e.target.closest('.desktop-icon')) {
+                    e.preventDefault();
+                }
+            });
         })();
     </script>
 </body>
